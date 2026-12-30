@@ -152,7 +152,7 @@ appliunistruct = WrittenWorkBook {
                   name = "funclimsR",
                   title = "Limits on $\\mathbb{R} \\to \\mathbb{R}$ Functions",
                   flags = [],
-                  description = "(WIP)",
+                  description = "(21 PDF Pages + 13 Page Appendix) We complete our study of limits for now as an object of study in its own by studying limits of functions, both in the sense of convergence to a point, and by studying sequences of functions. This includes a comparison of topological notions of the limit of a function to typical epsilon-delta style limits, as well as establishing some properties of continuity, and using continuity to illustrate other conceptual contrasts. We finish with an appendix discussing a formal characterization of divergence to infinity, as well as a formal treatment of series convergence.",
                   depends = ["funcconvvsseqconv.svg"]
                   }
                ]
@@ -224,6 +224,16 @@ blogArticles = AllMyArticles [
             description = "The written notes for a talk on measure theory and the formal grounding of probability theory.",
             depends = [
                "0426-fake-lebesgue-integration.png"
+            ]
+         },
+         SubChapter {
+            name = "0526-tensor-algebra",
+            title = "Tensor Algebra as Introduced on 05/15/26",
+            flags = ["IndexTopOfPage"],
+            description = "The written notes for a talk on tensor algebra aimed at demystifying the topic.",
+            depends = [
+               "0514-wiki-Simple_shear.png",
+               "0515-wiki-Gradient_1-form.svg"
             ]
          }
    ]
