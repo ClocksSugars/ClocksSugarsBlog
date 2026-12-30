@@ -26,7 +26,7 @@ Sometimes (and in some math texts) we use $a_n$ with $n$ completely unspecified 
 \end{label definition}
 
 \begin{label definition}[Limits on Sequences]{SequenceLimit}
-We say that a sequence $(a_n)_{n \in \nats}$ \textbf{converges} to $a \in \reals$ or \squote{has \textbf{limit}} $a \in \reals$ if the following is true: 
+We say that a sequence $(a_n)_{n \in \nats}$ \textbf{converges} to $a \in \reals$ or \squote{has \textbf{limit}} $a \in \reals$ if the following is true:
 
 for all $\varepsilon > 0$, there exists $N \in \nats$ such that for all $n \ge N$, we have $|a_n - a| \le \varepsilon$.
 
@@ -120,9 +120,9 @@ A subsequence can do a few things for us. We can define a subsequence with $\var
 
 We are now at the point where we can make a firm statement about what is and is not possible given the definitions we have constructed. If a sequence converges, no subsequence of that sequence can converge to a different value. This should make sense to us, since if we think of a converging sequence as one that becomes as close as desired to a point it converges at, then of course skipping some of the points in the sequence should simply make the subsequence converge faster.
 
-\begin{label proposition}[Subsequences Preserve Limits]{SubsequencePreservesLimits}
+\begin{label theorem}[Subsequence Limit Theorem]{SubsequenceLimitTheoremR}
 Let $(a_n)_{n\in \nats}$ be a sequence which converges at $a \in \reals$. Then all subsequences $(b_n)_{n\in \nats}$ converge to $a$ as well.
-\end{label proposition}
+\end{label theorem}
 
 \begin{my proof}{mo}
 Since we know $(a_n)_{n\in \nats}$ converges to $a$, we have that any $\varepsilon_a > 0$ we choose, there exists $N_a$ such that for all $n \ge N_a$, $|a_n - a| \le \varepsilon_a$. From this, we want to prove that for all $\varepsilon_b$, there exists $N_b$ such that for all $n \ge N_b$ we have $|b_n - a| \le \varepsilon_b$. We also know that $(b_n)_{n\in \nats}$ is a subsequence, and thus that there exists a monotonic increasing map $\varphi\colon \nats \to \nats$ for which $b_n = a_{\varphi(n)}$, and so we can rewrite the goal of our proof instead as $\varphi(n) \ge N_b$ implies $|a_{\varphi(n)} - a| \le \varepsilon_b$.
@@ -205,13 +205,13 @@ s - a_n \le \varepsilon.
 This is neat, because $s-a_n$ is ensured to be positive ($s$ is the \emph{supremum} of the set of all points in the sequence, and thus is larger than all $a_n$) meaning $s - a_n = |s - a_n|$. Moreover, $|s-a_n| = |a_n - s|$ because the absolute value will undo any multiplication by $-1$ inside its argument. This means we get to write \begin{gather*}
 |a_n - s| \le \varepsilon
 \end{gather*}
-and notice that this followed as an implication from $n \ge N$ (since we could not have written $s- \varepsilon \le a_n$ otherwise). Then we have proven the limit. 
+and notice that this followed as an implication from $n \ge N$ (since we could not have written $s- \varepsilon \le a_n$ otherwise). Then we have proven the limit.
 \end{my proof}
 
 If you're interested, you should note something about the above proof. That is, unlike in previous examples, we did not actually find a method to produce $N$ for a given $\varepsilon > 0$. What we did instead was show that \emph{some} $N$ exists, and indeed if you had a picture of a number line with all the points $a_n$ marked and numbered, you would certainly be able to look between $s-\varepsilon$ and $s$ and select some $a_n$ to become our $a_N$. But instead, we selected our $a_N$ ultimately using the axiom of choice.
 
 \begin{label definition}[Cauchy Criterion]{CauchyCriterionRSeq}
-A sequence satisfies the \textbf{Cauchy criterion} if it satisfies the following property: 
+A sequence satisfies the \textbf{Cauchy criterion} if it satisfies the following property:
 
 for all $\varepsilon > 0$, there exists $N \in \nats$ such that for all $m,n \ge N$, we have $|a_m - a_n| \le \varepsilon$.
 
@@ -237,7 +237,7 @@ This criterion is in some sense parallel to our existing definition of limit con
 Let \begin{gather*}
 \hat{b} = \sup\{|a_m - a_n| \mid n \ge N\}
 \end{gather*}
-be the supremum difference $a_m$ from all other elements of the sequence $a_n$ with $n \ge N$ (i.e. the value which bounds all other differences, the largest and then some perhaps). Then $a_m + \hat{b}$ forms an upper bound for the sequence of elements $n \ge N$. 
+be the supremum difference $a_m$ from all other elements of the sequence $a_n$ with $n \ge N$ (i.e. the value which bounds all other differences, the largest and then some perhaps). Then $a_m + \hat{b}$ forms an upper bound for the sequence of elements $n \ge N$.
 
 Since $n$ is a counting number in $\nats$, it is non-negative and thus any $n < N$ is also $0 < n < N$, meaning once again that the set of elements $a_n$ which come before $N$ are finite of length $N-1$ or less. Let's call this set $B = \{ a_n \mid n < N \}$ (once again, this is not technically a set comprehension but an image of one), so either $\max(B)$ or $a_m + \hat{b}$ will now bound the sequence. Our upper bound is then \begin{gather*}
 b_+ = \max \big\{ \max(B), a_m + \hat{b} \big\}
@@ -314,7 +314,7 @@ Let $(a_n)_{n\in \nats}$ and $(b_n)_{n\in \nats}$ be two sequences which converg
 Note here that a specific carve out is made for division, since it has additional requiremets, but not for subtraction; in place of subtraction we have \emph{scalar multiplication}, since it is then possible to set $k = -1$ for part a and use it on conjunction with part b to define $c_n = a_n + (-1)b_n = a_n - b_n$.
 
 \begin{my proof}{m}
-Let us first notice what we know and what we need to prove. We know $(a_n)_{n\in \nats}$ and $(b_n)_{n\in \nats}$ converge to $a$ and $b$ respectively, so for each of them we have a way to find $N_a$ and $N_b$ for any given $\varepsilon_a$ or $\varepsilon_b$ we choose, satisfying the rest of the limit properties. We are proving convergence of $(c_n)_{n\in \nats}$ so we presume we are given some $\varepsilon_c > 0$ and need to find $N_c \in \nats$ such that when $n \ge N_c$, we have the appropriate absolute value difference smaller than $\varepsilon$. 
+Let us first notice what we know and what we need to prove. We know $(a_n)_{n\in \nats}$ and $(b_n)_{n\in \nats}$ converge to $a$ and $b$ respectively, so for each of them we have a way to find $N_a$ and $N_b$ for any given $\varepsilon_a$ or $\varepsilon_b$ we choose, satisfying the rest of the limit properties. We are proving convergence of $(c_n)_{n\in \nats}$ so we presume we are given some $\varepsilon_c > 0$ and need to find $N_c \in \nats$ such that when $n \ge N_c$, we have the appropriate absolute value difference smaller than $\varepsilon$.
 \begin{enumerate}
 \item For $\varepsilon_c > 0$, we must find $N_c \in \nats$ such that when $n \ge N_c$, we have $|ka_n - k a| \le \varepsilon_c$. So set $\varepsilon_a = \varepsilon_c / k$; by convergence of $(a_n)_{n\in \nats}$, we have that when $n \ge N_a$, we have \begin{gather*}
 |a_n - a| \le \varepsilon_a = \frac{\varepsilon_c}{k}
@@ -426,7 +426,7 @@ We can now apply $|b|/2 \le |b_n|$ on this by inverting the inequality, which we
 \left|\frac{1}{b_n} - \frac{1}{b} \right| = \frac{|b - b_n|}{ |b| |b_n|} \le \frac{2|b_n - b|}{|b|^2}.
 \end{gather*}
 Presuming that $n \ge N_d$ and $N_d = N_b$ or $N_d > N_b$ depending on what we chose earlier, we know that $n \ge N_b$ and thus $|b_n - b| \le \varepsilon_b$ is satisfied. Dilating this on both sides by $2/|b|^2$ it is \begin{gather*}
-\frac{2|b_n - b|}{|b|^2} = \left( \frac{2}{|b|^2} \right) \big( |b_n - b| \big) \le \left( \frac{2 }{|b|^2} \right) ( \varepsilon_b ) 
+\frac{2|b_n - b|}{|b|^2} = \left( \frac{2}{|b|^2} \right) \big( |b_n - b| \big) \le \left( \frac{2 }{|b|^2} \right) ( \varepsilon_b )
 \end{gather*}
 but we had set $\varepsilon_b = |b^2| \varepsilon_d / 2$ so we have \begin{gather*}
 \left|\frac{1}{b_n} - \frac{1}{b} \right| \le \frac{2|b_n - b|}{|b|^2} \le \left( \frac{2 }{|b|^2} \right) \left( \frac{|b^2| \varepsilon_d}{2}\right).

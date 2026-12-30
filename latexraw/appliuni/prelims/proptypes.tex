@@ -160,13 +160,13 @@ In order to define propositions as types, we will need to consider, just like th
 
 If we think of propositions as types which are populated (or \emph{not populated} if they are \emph{false} and thus have no witnesses) then we know some things about what our logical operations have to be. $\mathtt{AND}$ must create a new type which has witnesses only when both of its argument types have witnesses, $\mathtt{OR}$ must have the witnesses of both types so that it is true if either is true, and $\mathtt{NOT}$ must be a type that somehow has witnesses when its argument type has no witnesses. In fact, we have actually already discussed one of these!
 
-\begin{definition}[Product Type]
+\begin{label definition}[Product Type]{NondepProductTypeIntro}
 For two types $A \colon \mathtt{Type}$ and $B \colon \mathtt{Type}$, define their \textbf{product type} denoted $A \times B$, to be a new type with the right-associative constructor $\mathtt{,} \hspace{1pt}\colon A \to B \to A \times B$, the comma. In this way, elements $a \colon A$ and $b \colon B$ form an element $(a,b) \colon A \times B$. We also define the \emph{projection operators} $\mathtt{pr}_1 \colon A \times B \to A$ and $\mathtt{pr}_2 \colon A \times B \to B$ which are $\mathtt{pr}_1 (a,b) = a$ and $\mathtt{pr}_2 (a,b) = b$.
-\end{definition}
+\end{label definition}
 
 This notation introduces an ambiguity, since we do not literally mean every comma we use in a formal context to be an element of the product type, but it has a value. That is, as a right-associative constructor, we have not only defined pair types but also triples, etc. since any $(a,b,c,d)$ is to be read as nested pairs $(a,(b,(c,d)))$. To avoid confusion however, we use brackets where possible.
 
-The product type also allows us to now formalize what we mean when we say curried and uncurried functions are equivalent. That is, we can always turn a function $f \colon A \times B \to C$ into a function $g\colon A \to B \to C$ and vice versa, because we can set $f \hspace{0.2em} (a,b) = g \hspace{0.2em} a \hspace{0.2em} b$ or $g \hspace{0.2em} a \hspace{0.2em} b = f \hspace{0.2em} (x,y)$ respectively.
+The product type also allows us to now formalize what we mean when we say curried and uncurried functions are equivalent. That is, we can always turn a function $f \colon A \times B \to C$ into a function $g\colon A \to B \to C$ and vice versa, because we can set $f \hspace{0.2em} (a,b) = g \hspace{0.2em} a \hspace{0.2em} b$ or $g \hspace{0.2em} a \hspace{0.2em} b = f \hspace{0.2em} (a,b)$ respectively.
 
 Although it may not be obvious, the product type is exactly our $\mathtt{AND}$ operation, since to form an element of $P \times Q$ we require some $p \colon P$ and $q \colon Q$ to form $(p,q) \colon P \times Q$. For example, let $P$ be the proposition that the ground is wet with witnesses which are days that the ground was wet, and $Q$ be \dquote{I played basketball} with witnesses which are days I played basketball. Then $P \times Q$ is the type of pairs of a day the ground was wet together with a day I played basketball. If there was a day the ground was wet but not a day where I played basketball, such a pair cannot be formed. This is what gives it its logical \squote{and} structure; if either fails to have a witness, we will be left stuck in producing such a pair. We do not have an element of the product type $A \times B$ with merely $(a,)$, even now that we can curry. Although, knowing what we do about currying, it will also sometimes be appropriate to read a function $P \to Q \to R$ as not just \squote{if $P$ then if $Q$ then $R$} but \squote{if $P$ and $Q$ then $R$}.
 
@@ -481,7 +481,7 @@ f \hspace{0.2em} (r \hspace{0.2em} h) \hspace{0.2em} (p,q) = h \hspace{0.2em} q
 \end{gather*}
 with the benefit of familiarity with the previous proof, we must define the behaviour assuming we are given an argument $(g,h) \colon (P \to \bot) \times (Q \to \bot)$ and, using right-associativity, let us say we are also given an argument $P + Q$ which must be pattern matched as either $l \hspace{0.2em} p$ or $r \hspace{0.2em} q$ for $p \colon P$ or $q \colon Q$ respectively. Then we can define $f$ as \begin{gather*}
 f \hspace{0.2em} (g,h) \hspace{0.2em} (l \hspace{0.2em} p) = g \hspace{0.2em} p \\
-f \hspace{0.2em} (g,h) \hspace{0.2em} (r \hspace{0.2em} h) = h \hspace{0.2em} q
+f \hspace{0.2em} (g,h) \hspace{0.2em} (r \hspace{0.2em} q) = h \hspace{0.2em} q
 \end{gather*}
 a near re-ordering of the previous proof.
 

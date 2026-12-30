@@ -40,10 +40,10 @@ parseSubChapter address subchapter = let
          Right finetitle -> return $ Just finetitle
       hClose handle
       return $ case ("DoNotShowOnIndex" `elem` subchapter.flags , outc, parsedTitle) of
-         (True, Just cont, Just finetitle) -> Just $ TeXSeq
+         (False, Just cont, Just finetitle) -> Just $ TeXSeq
             (TeXComm "section" [FixArg finetitle])
             cont
-         (False, _, _) -> Just TeXEmpty
+         (True, _, _) -> Just TeXEmpty
          _ -> Nothing
    in theprogram
 

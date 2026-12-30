@@ -24,7 +24,7 @@ It is precisely because we have the axiom of completeness that we may point to a
 We begin our study of \squote{regions} with the notion of an interval. Formally, the word \squote{line} refers to a line that does not end in either direction; if it stops in one direction but continues indefinitely in the other then we call it a \squote{ray}, and if it ends in both directions and thus has finite length, we call it a \squote{segment}. Obviously, if we are concerned with the real number \emph{line} then we may speak of real number \emph{segments}, and that is exactly what is described by an interval. Just as you think of a segment of time as beginning at one specified moment and ending at another, we can set a beginning and an end for an interval to define a very basic space.
 
 \begin{label definition}{ROpenClosedInterval}
-A set $I \subset \reals$ is called an \textbf{open interval} if there exists two numbers $a,b \in \reals$ such that 
+A set $I \subset \reals$ is called an \textbf{open interval} if there exists two numbers $a,b \in \reals$ such that
 \begin{gather*}
 I = \{x \in \reals  \mid a < x < b\}
 \end{gather*}
@@ -48,7 +48,7 @@ which thus allows one to write $[a,a] = \{a\}$ for a singleton set. There is als
 [a,b) := \{x \in \reals  \mid  a \le x < b \} \\
 (a , b] := \{x \in \reals  \mid  a < x \le b \}
 \end{gather*}
-since the curved parentheses denote not including the endpoint and the square bracket denotes including the endpoint. 
+since the curved parentheses denote not including the endpoint and the square bracket denotes including the endpoint.
 \end{label definition}
 
 I should tell you if you become interested in other mathematics texts that many authors will write open intervals not as $(a,b)$ but rather as $]a,b[$ to imply that those endpoints are taken by some imaginary closed intervals on either side of the open interval.
@@ -83,7 +83,7 @@ for the two cases. If we define sets $I$ and $\bar{I}$ (distinguished by the pre
 \bar{I} = [b - c, b + c] = \{x \in \reals \mid b - c \le x \le b + c\} \\
 I = (b - c, b + c) = \{x \in \reals \mid b - c < x < b + c\}
 \end{gather*}
-then the statement $b  -c \le a \le b + c$ is equivalent to $a \in \bar{I}$ and the statement $b -c < a < b + c$ is equivalent to $a \in I$. So we have showed the implication, however all of our steps of reasoning were reversible, so we have shown the implication in both directions. 
+then the statement $b  -c \le a \le b + c$ is equivalent to $a \in \bar{I}$ and the statement $b -c < a < b + c$ is equivalent to $a \in I$. So we have showed the implication, however all of our steps of reasoning were reversible, so we have shown the implication in both directions.
 \end{my proof}
 
 \begin{label corollary}{AbsOrderAsInterval}
@@ -91,11 +91,11 @@ Combining lemma \ref{lem:IntervalAbsCharacterization} and lemma \ref{lem:RAbsolu
 \end{label corollary}
 
 \begin{label corollary}{IntervalCharacterizationOfLimits}
-From lemma \ref{lem:IntervalAbsCharacterization} it follows that the statement of the limit for a sequence $(a_n)_{n\in \nats}$ 
+From lemma \ref{lem:IntervalAbsCharacterization} it follows that the statement of the limit for a sequence $(a_n)_{n\in \nats}$
 
 for all $\varepsilon > 0$ there exists $N \in \nats$ such that $n \ge N$ implies $|a_n - a| \le \varepsilon$
 
-is equivalent to the statement 
+is equivalent to the statement
 
 for all $\varepsilon > 0$ there exists $N \in \nats$ such that $n \ge N$ implies $a_n \in [a - \varepsilon, a + \varepsilon]$.
 \end{label corollary}
@@ -157,7 +157,7 @@ Repeating this operation, assume we had picked $I_1 = [0,b]$ (although of course
 We are thus inductively defining a sequence of nested intervals $(I_n)_{n\in \nats}$ where each $I_n$ always fails to find a \squote{final} sequence element within it, and thus has infinite sequence elements within. Writing these intervals as $I_n = [x_n,y_n]$ we define the sequence of bounds $(x_n)_{n\in \nats}$ and $(y_n)_{n\in \nats}$, which are for example $x_1 = 0$, $x_2 = b/2$ and $y_1 = b$, $y_2 = b$, etc. with $x_n \le y_n$ for all $n\in \nats$. By the \hyperref[pro:NestedIntervalProperty]{nested interval property}, we know that $\lim_{n\to\infty} I_n$ is a non-empty set, so we choose some \begin{gather*}
 c \in \left[ \lim_{n\to\infty} x_n, \lim_{n\to\infty} y_n \right]
 \end{gather*}
-and define a corresponding subsequence $(c_n)_{n\in \nats}$ such that each $c_n$ is equal to the $a_m \in I_n$ with the smallest $m \ge n$ possible to satisfy $a_m \in I_n$. In this way we respect the subsequence property that the $\varphi\colon \nats\to\nats$ that defines $c_n = a_{\varphi(n)}$ is monotonic increasing, since the smallest $m\ge n$ such that $a_m \in I_n$ will either be excluded in $I_{n+1}$, be excluded since $m\ge n$ fails to be $m \ge n+1$, or simply remain in place until it is displaced as described. 
+and define a corresponding subsequence $(c_n)_{n\in \nats}$ such that each $c_n$ is equal to the $a_m \in I_n$ with the smallest $m \ge n$ possible to satisfy $a_m \in I_n$. In this way we respect the subsequence property that the $\varphi\colon \nats\to\nats$ that defines $c_n = a_{\varphi(n)}$ is monotonic increasing, since the smallest $m\ge n$ such that $a_m \in I_n$ will either be excluded in $I_{n+1}$, be excluded since $m\ge n$ fails to be $m \ge n+1$, or simply remain in place until it is displaced as described.
 
 Our goal now becomes to show that $c_n \to c$ as $n \to \infty$, since we have identified a subsequence and must now show that it is convergent. We will do this using the \hyperref[thm:SeqSqueezeTheorem]{squeeze theorem}, squeezing $(c_n)_{n\in \nats}$ between $(x_n)_{n\in \nats}$ and $(y_n)_{n\in \nats}$.
 
@@ -181,10 +181,10 @@ x_n \le c_n \le y_n
 for all $n\in \nats$ with both $x_n \to c$ and $y_n \to c$ as $n \to \infty$. This satisfies the requirements for the squeeze theorem to say $c_n \to c$ as $n \to \infty$.
 \end{my proof}
 
-With this in hand, we will be able to apply \hyperref[thm:BolzanoWeierstrass]{Bolzano-Weierstraß} together with the property of \hyperref[pro:SubsequencePreservesLimits]{preservation of limits under subsequences} and the \hyperref[pro:CauchySequenceProperties]{boundedness of Cauchy sequences} to say, hey, a cauchy sequence is bounded so it has a convergent subsequence with some limit, and the Cauchy sequence must get infinitely close to the rest of itself and thus to its subsequence, which also converges. That means it gets infinitely close to the same limit as its subsequence and converges!
+With this in hand, we will be able to apply \hyperref[thm:BolzanoWeierstrass]{Bolzano-Weierstraß} together with the property of \hyperref[thm:SubsequenceLimitTheoremR]{preservation of limits under subsequences} and the \hyperref[pro:CauchySequenceProperties]{boundedness of Cauchy sequences} to say, hey, a cauchy sequence is bounded so it has a convergent subsequence with some limit, and the Cauchy sequence must get infinitely close to the rest of itself and thus to its subsequence, which also converges. That means it gets infinitely close to the same limit as its subsequence and converges!
 
 \begin{label theorem}{ConvergenceOfCauchySequencesInR}
-All Cauchy sequences converge.
+All \hyperref[def:CauchyCriterionRSeq]{Cauchy sequences} converge.
 \end{label theorem}
 
 \begin{my proof}{mo}
@@ -316,7 +316,7 @@ But most of all, this proof should perhaps inform us what is meant by an open se
 Now, if we are to say that what we have just done is demonstrated the fundamental purpose of open sets, then it should make sense to immediately follow with the fundamental purpose of clsoed sets as we promised earlier. More specifically, if open sets are sets containing some limit point and the tail of an infinite sequence converging to that limit point, closed sets are sets which contain the limits corresponding to each and every sequence contained within them. If we take this to be what we think closed sets \emph{are}, it immediately follows why closed intervals must contain their endpoints, since any monotone increasing sequence in the interval bounded by it must converge to the supremum, which must then be included, and vice versa for the infimum. You could also say that this is the reason why these sets are called \emph{closed}, not in opposition to open sets, but in the same sense that a set $A$ may be \emph{closed under addition}, meaning that $a,b\in A$ implies $a+b \in A$, closed sets are \emph{closed under limits}, in that any sequences in the set converges to a point in the limit.
 
 \begin{label proposition}[Closed Sets are Closed Under Limits in $\reals$]{ClosedSetsClosedUnderLimitsR}
-Let $B \subset \reals$ be a set. We say that a point $a \in B$ is a \textbf{limit point} of $B$ if there exists a sequence $(a_n)_{n\in \nats}$ with $a_n \in B$ for all $n \in \nats$ with $a = \lim_{n\to\infty} a_n$.
+Let $B \subset \reals$ be a set. We say that a point $a \in \reals$ (that is, $a\in B$ \emph{or} technically $a \notin B$ but \emph{close} in some sense we define here) is a \textbf{limit point} of $B$ if there exists a sequence $(a_n)_{n\in \nats}$ with $a_n \in B$ for all $n \in \nats$ with $a = \lim_{n\to\infty} a_n$.
 
 $B$ is then closed if and only if it contains all of its limit points.
 \end{label proposition}
@@ -328,7 +328,7 @@ In fact the violation of a known fact occurs immediately. When we described the 
 
 For the converse, we proceed by proof of contradiction again. That is, we are trying to prove that if $B$ contains all its limit points, then the set $A = \reals \setminus B$ is an open set. So we'll presume for the sake of contradiction that $A$ is not open, i.e. there exists a point $z\in A$ for which no open interval centered on $z$ is contained in $A$, or equivalently, for every interval $I = (z - \varepsilon,z + \varepsilon)$, the intersection $I \cap B$ is nonempty.
 
-Let $(x_n)_{n\in \nats}$ and $(y_n)_{n\in \nats}$ be sequences that both converge to $z$ with $z - x_n = y_n - z$, in effect defining by proxy a sequence $(\varepsilon_n)_{n\in \nats}$ defining the nested intervals $(z - \varepsilon_n, z + \varepsilon_n) = (x_n,y_n)$, each candidate intervals which we would say are in $A$ if $A$ were open. As above, we stated that every interval containing $z$ intersects $B$, so every $(x_n,y_n) \cap B$ is non-empty, but this means that from each non-empty set $(x_n,y_n) \cap B$ we may choose some $a_n \in (x_n,y_n) \cap B$ to define a sequence $(a_n)_{n\in \nats}$ which must also converge to $z$ due to the \hyperref[thm:SeqSqueezeTheorem]{squeeze theorem} (namely since $x_n < a_n < y_n$ and $x_n,y_n \to z$ as $n \to \infty$). What we have constructed then is a sequence $(a_n)_{n\in \nats}$ which is $a_n \in B$ (since $a_n \in (x_n,y_n) \cap B$, i.e. $\big(a_n \in (x_n,y_n)\big) \wedge (a_n\in B) $) for all $n\in \nats$ yet converges to $z \in A = \reals \setminus B$, i.e. $z \notin B$, contradicting the assumption that $B$ contains all its limit points. We conclude that $B$ must be closed. 
+Let $(x_n)_{n\in \nats}$ and $(y_n)_{n\in \nats}$ be sequences that both converge to $z$ with $z - x_n = y_n - z$, in effect defining by proxy a sequence $(\varepsilon_n)_{n\in \nats}$ defining the nested intervals $(z - \varepsilon_n, z + \varepsilon_n) = (x_n,y_n)$, each candidate intervals which we would say are in $A$ if $A$ were open. As above, we stated that every interval containing $z$ intersects $B$, so every $(x_n,y_n) \cap B$ is non-empty, but this means that from each non-empty set $(x_n,y_n) \cap B$ we may choose some $a_n \in (x_n,y_n) \cap B$ to define a sequence $(a_n)_{n\in \nats}$ which must also converge to $z$ due to the \hyperref[thm:SeqSqueezeTheorem]{squeeze theorem} (namely since $x_n < a_n < y_n$ and $x_n,y_n \to z$ as $n \to \infty$). What we have constructed then is a sequence $(a_n)_{n\in \nats}$ which is $a_n \in B$ (since $a_n \in (x_n,y_n) \cap B$, i.e. $\big(a_n \in (x_n,y_n)\big) \wedge (a_n\in B) $) for all $n\in \nats$ yet converges to $z \in A = \reals \setminus B$, i.e. $z \notin B$, contradicting the assumption that $B$ contains all its limit points. We conclude that $B$ must be closed.
 \end{my proof}
 
 Understanding this property, that closed sets are sets which are \emph{closed under limits}, and that open sets are sets which sequences converge into and that contain intervals around their points, we can now ask if open and closed sets are even opposites. Obviously they are defined in such a way that a closed set is the absence of an open set, and yet these properties seem somewhat disconnected from each other. It is worth noting that it is indeed possible for a set to be either open and closed or neither open nor closed; the archetypal example of an open and closed set (colloquially \textbf{clopen}) is $\reals$ itself: just as we think of $\{a\} = [a,a]$ as a closed interval, we think of $\{\} = \emptyset = (a,a)$, the empty set, as open, thus $\reals = \reals \setminus \emptyset$ must be closed. Yet we also think of $\reals = (-\infty,\infty)$ so we think of it as open. Both $\emptyset$ and $\reals$ are then clopen sets. For a set which is neither open nor closed, take the rational numbers as a subset of the real numbers. The rational numbers are a collection of infinite \emph{points} with no intervals, and so it cannot be open, and yet as discussed earlier, it does not contain limit points such as irrational numbers, so it is neither open nor closed.

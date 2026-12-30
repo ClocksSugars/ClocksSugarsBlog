@@ -216,10 +216,10 @@ addLineBreaks stuff = let
 --
 
 inLineTranslation :: Htmllatexinter -> HtmlVers
-inLineTranslation (InLineEffect (TeXComm "emph" [FixArg content])) = case flattenTeXText content of
+inLineTranslation (InLineEffect (TeXComm "emph" [FixArg content])) = case flattenTeXText (applyTextCommands content) of
    Just x -> Emphasize x
    Nothing -> RawText . render $ TeXComm "emph" [FixArg content]
-inLineTranslation (InLineEffect (TeXComm "textbf" [FixArg content])) = case flattenTeXText content of
+inLineTranslation (InLineEffect (TeXComm "textbf" [FixArg content])) = case flattenTeXText (applyTextCommands content) of
    Just x -> Bold x
    Nothing -> RawText . render $ TeXComm "textbf" [FixArg content]
 inLineTranslation (InLineEffect (TeXComm "texttt" [FixArg texcontent])) = case (unescapeChars texcontent) of

@@ -37,6 +37,7 @@ pdfBookFromManifest workbook = let
             <> (TeXComm "input" [FixArg $ TeXRaw "../latexraw/appliuni/pdf_only.tex"])
             <> (TeXComm "input" [FixArg $ TeXRaw "../latexraw/appliuni/webmacros.tex"])
             <> (TeXComm "input" [FixArg $ TeXRaw "../latexraw/appliuni/amsthmstuff.tex"])
+            <> (TeXComm "usepackage" [FixArg $ TeXRaw "../latexraw/appliuni/listings-rust"])
             <> contents
       putStrLn "tex file written successfully"
       return ()

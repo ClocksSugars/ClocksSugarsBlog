@@ -86,7 +86,7 @@ that satisfy $|x - p|< \delta$, we have $|f(x) - L| < \varepsilon$.
 
 The obvious way to translate this limit definition into the language of the topological limit is to say $U = (p - \delta, p + \delta)$ and $V = (L - \varepsilon, L + \varepsilon)$, corresponding to $x \in U$ being the same statement as $|x - p| < \delta$ and $f(x) \in V$ being the same statement as $|f(x) - L| < \varepsilon$. You may also notice that this is roughly the function equivalent of the epsilon-N limit, where we have replaced the role of $n > N \in \nats$ with $|x - p|< \delta \in \reals$; i.e. instead of \squote{the rest of the sequence past some point}, we now say \squote{any part of the domain sufficiently close} has its image under $f$ contained in $V$. Alternatively, we can of course speak of the relaxed limit, saying \squote{the rest of the sequence past some point and including that point}. We'll quickly prove that all above limits are the same, but if the intuition for this is obvious to you then the following proof is redundant.
 
-\begin{proposition}[Epsilon Delta and Topological Function Limits Are Equivalent]
+\begin{label proposition}[Epsilon Delta and Topological Function Limits Are Equivalent]{EquivalentMetricFuncLimitsR}
 Let $f\colon A \to \reals$ be a function where the domain $A \subset \reals$ has \hyperref[pro:ClosedSetsClosedUnderLimitsR]{limit point} $p\in \reals$. Then the following statements are equivalent.
 
 \begin{enumerate}
@@ -98,7 +98,7 @@ that satisfy $|x - p|< \delta$, we have $|f(x) - L| < \varepsilon$
 \item (relaxed epsilon-delta) for all $\varepsilon > 0$ there exists $\delta > 0$ such that for all $x \in A$ \\
 that satisfy $|x - p| \le \delta$, we have $|f(x) - L| \le \varepsilon$
 \end{enumerate}
-\end{proposition}
+\end{label proposition}
 
 \begin{my proof}{m}
 Statements a and b are defined equal since a is merely the symbolic shorthand for the topological limit as defined in \ref{def:TopologicalFunctionLimitR}, and as described above it is clear that the topological limit implies the epsilon-delta limit. This proof will show the converse, as well as showing $c$ and $d$ are equivalent.
@@ -222,14 +222,14 @@ Before beginning the proof, let us first emphasize that we are trying to avoid p
 
 Since we know $\lim_{x \to p} f(x) = a$, we know that all sequences $(a_n)_{n \in \nats}$ with $a_n \in A$ that converge $a_n \to p$ satisfy $f(a_n) \to a$. For all such sequences, we can define an associated sequence which we'll write $\big( f(a_n) \big)_{n\in \nats}$, the sequence mapped under $f$, converging $f(a_n) \to a$ for each sequence $(a_n)_{n\in \nats}$. By the \hyperref[thm:AlgebraicLimitTheoremSequences]{algebraic limit theorem} we know that all such associated sequences $\big( f(a_n)\big)_{n\in \nats}$ satisfy \begin{gather*}
 \lim_{n \to \infty} \big(k f(a_n)\big) = k \left( \lim_{n\to \infty} f(a_n) \right)
-\end{gather*} 
+\end{gather*}
 and thus all sequences $\big( k f (a_n)\big)_{n \in \nats}$ converge $k f(a_n) \to ka$ for each underlying sequence $a_n \to p$. Since this is true for all sequences $(a_n)_{n\in \nats}$ satisfying the appropriate hypotheses in the sequential limit characterization, we deduce that $\lim_{x \to p} k f(x) = k a$ as desired.
 
 For part b, some care must be exercised with our propositions about which \squote{for all} we use to generate sequences. Particularly, we wish to show $h(x) \to a + b$ as $x \to p$ where $h(x) = f(x) + g(x)$, so we'll assume we are given a sequence $(x_n)_{n \in \nats}$ satisfying the hypotheses for the sequential limit characterization, i.e. $x_n \to p$ as $n\to \infty$, etc. From the sequence characterizations of $f$ and $g$, we know immediately that $h(x_n) = f(x_n) + g(x_n) \to a + b$, applying the algebraic limit theorem for addition of sequences $\big(f(x_n) \big)_{n \in \nats}$ and $\big( g(x_n) \big)_{n\in \nats}$. Since this is true on any such sequence $(x_n)_{n\in \nats}$, we have $\lim_{x \to p}h(x) = a + b$ as desired.
 
 For part c, the same reasoning applies: we wish to show $h(x) = f(x) g(x) \to ab$ as $x \to p$, so assume we are given a sequence $(x_n)_{n \in \nats}$ following the appropriate hypotheses. Once again, we know from the algebraic limit theorem for sequences that $h(x_n) \to ab$ as $n \to \infty$, via the sequences defined by $f(x_n)$ and $g(x_n)$. Since this works for all sequences $x_n$ satisfying our hypotheses, we say $h(x) \to ab$ as $x \to p$ as desired.
 
-For part d, we proceed identically. We wish to show $h(x) = f(x) / g(x) \to a/b$ as $x \to p$, so assume we are given a sequence $(x_n)_{n\in \nats}$ which follows the appropriate hypotheses. Again, we know from the algebraic limit theorem for sequences that $h(x_n) \to a/b$ as $n\to \infty$ (in particular, the associated sequence $\big( g(x_n) \big)_{n\in \nats}$ satisfies the hypotheses avoiding being zero, since we require these hypotheses of the function $g$ itself). Since we can do this for all sequences $x_n$ satisfying these hypotheses, we say $h(x) \to a/b$ as $x \to p$ as desired. 
+For part d, we proceed identically. We wish to show $h(x) = f(x) / g(x) \to a/b$ as $x \to p$, so assume we are given a sequence $(x_n)_{n\in \nats}$ which follows the appropriate hypotheses. Again, we know from the algebraic limit theorem for sequences that $h(x_n) \to a/b$ as $n\to \infty$ (in particular, the associated sequence $\big( g(x_n) \big)_{n\in \nats}$ satisfies the hypotheses avoiding being zero, since we require these hypotheses of the function $g$ itself). Since we can do this for all sequences $x_n$ satisfying these hypotheses, we say $h(x) \to a/b$ as $x \to p$ as desired.
 \end{my proof}
 
 Following in this line of thinking, the best thing we could do with this chain of new tools is to immediately construct it's analogy in even more places; for instance, why not have an \squote{Algebraic Continuity Theorem}?
@@ -265,15 +265,579 @@ Since all valid sequences $(a_n)_{n\in \nats}$ converging to $p$ satisfy $g\big(
 satisfying the definition of continuity.
 \end{my proof}
 
-%One more thing should be noted before we move on, connecting our discussion about intervals in the previous section to our discussion about continuity here, as well as paving the road for a future discussion of topology and of functional analysis. And that is that, just as we described continuity as implying that the graph of a function involves one continuous stroke of a pen, we should expect that any given continuous stroke on the input (i.e. an interval) should result in 
+Two more things should be stated before we move on, which will need especially for our non-calculus interest in continuous functions, and which characterize in some sense what abstract properties we want from continuity as a concept. To that point, these properties may seem obvious on their face, but in the tradition of real analysis it is (for reasons that will slowly grow more obvious) important to always have a mechanical proof of why we are able to say things, rather than merely intuiting that something ought be true. Once again, we are, in this theoretical exercise, apart from our physical and geometric intuitions, trying to show that these things are true from much simpler and explicit principles.
 
-Next: \begin{itemize}
-\item Intermediate Value Theorem
-\item Preservation of intervals
+To that end, the properties we'll want to show are that: a continuous function that moves between two points must pass through a point between them and that a continuous function maps intervals to intervals (i.e. preserving continuous segments). We'll find that these are (especially the latter) surprisingly hairy, and as a consequence, surprisingly powerful later on.
+
+\begin{label theorem}[Intermediate Value Theorem]{IntermediateValueTheoremR}
+Let $f\colon [a,b] \to \reals$ be a continuous function. For all $L \in \reals$ satisfying $f(a) \le L \le f(b)$ or $f(b) \le L \le f(a)$, there exists $c \in [a,b]$ such that $f(c) = L$.
+\end{label theorem}
+
+\begin{my proof}{m}
+This proof is roughly inspired by \hyperlink{https://en.wikipedia.org/wiki/Intermediate_value_theorem\#Proof_version_B}{this proof from wikipedia}.
+
+Assume without loss of generality that $f(a) \le L \le f(b)$; if the reverse is true then we can define $g(x) = -f(x)$, apply the proof that is about to follow to $g$, and show that the desired statement is true of $f$.
+
+If we define the set $C = \{x \in [a,b] \mid f(x) \le L\}$ we can take its supremum $c = \sup(C)$, and since the supremum is a limit point, think of this supremum as the limit of a monotonic increasing sequence $(c_n)_{n\in \nats}$ whose members are contained $c_n \in C$ for all $n\in \nats$. By the sequential characterization theorem, since $f$ is continuous, $f(c_n) \to f(c)$ as $n \to \infty$. By the \hyperref[thm:OrderLimitTheoremSequences]{order limit theorem} we know since $f(c_n) \le L$ (again, this is the defining property of $C$, and all $c_n \in C$) that $f(c) \le L$.
+
+Recall that $\le$ is shorthand for $<$ or $=$ so we have two cases, that $f(c) = L$ as we desire, or that $f(c) < L$ which we need to falsify, so we proceed by contradiction with $f(c) < L$.
+
+Since we are assuming $f(c) < L$, we have $0 < L - f(c)$ and thus we may set an $\varepsilon = L - f(c)$ for the purposes of a limit, and the limit we will \hyperref[pro:EquivalentMetricFuncLimitsR]{choose} is that of $f(x) \to f(c)$ as $x \to c$ under the \hyperref[def:MetricFunctionLimitR]{epsilon-delta function limit}. Accordingly, we know that there exists a $\delta > 0$ such that $x \in (c - \delta, c + \delta)$ implies \begin{gather*}
+|f(x) - f(c)| < \varepsilon = L - f(c).
+\end{gather*}
+
+By \hyperref[lem:RAbsoluteValueProperties]{an old lemma}, we can express this as \begin{align*}
+& \left| f\left(x\right) - f(c)\right| < \varepsilon = L - f(c) \\
+\implies  -\big(L - f(c)\big) < & \hspace{0.4em} f\left(c + x\right) - f(c) < L - f(c)
+\end{align*}
+and thus $f(x) < L$ by adding $f(c)$ to both sides of the right inequality. Thus we've deduced that $f(x) < L$ when $x \in (c - \delta, c + \delta)$.
+
+Once again, under the sequential characterization of function limits, this continues to follow under any choice of sequence $(x_n)_{n\in \nats}$ with $x_n \to c$ as $n \to \infty$, so we can choose $x_n = c + 1/n$. By the \hyperref[thm:AlgebraicLimitTheoremSequences]{algebraic limit theorem (for sequences)}, this is known to converge to $c$ ($1/n$ converges to zero for reasons very similar to those we discussed \hyperref[exa:IntroInverseNSquaredLimit]{we discussed in a previous example}.) Moreover, if we instead set $x_n = c + \delta/n$, then by our above result, this is satisfied at $n = 1$ with all $x_n \in (c - \delta, c + \delta)$.
+
+Taking $N > \delta/(b-c) + 1$ (which will satisfy $n > 1$ trivially), we obtain that for all $n > N$, we have \begin{align*}
+x_n &= c + \frac{\delta}{n} \\
+&< c + \frac{\delta}{N} \\
+&< c + \frac{\delta}{\delta/(b-c) + 1}
+\end{align*}
+and bearing in mind that a fraction is smaller when its denominator is larger, we further say \begin{align*}
+c + \frac{\delta}{\delta/(b-c) + 1} &< c + \frac{\delta}{\delta/(b-c)} \\
+&< c + (b-c) = b
+\end{align*}
+implying that $x_n < b$ when $n > N$. Since we define $x_n = c + \delta/n > c > a$, we know $x_n \in [a,b]$. However recall that so long as $x_n \in (c - \delta,c + \delta)$ we were supposed to also have $f(x_n) < L$, and thus $x_n \in C$, but we constructed $x_n > c$ as we just said, which is contradiction with $c = \sup(C)$. Thus it cannot be that $f(c) < L$.
+
+In lieu of $f(c) < L$, we are left with only $f(c) = L$ as we desired.
+\end{my proof}
+
+Our use of this theorem will be largely to provide a criterion under which an inverse of a (continuous) function can be known to exist, and what that inverse is. Later, in more sophisticated settings we will have more sophisticated tools, but regardless this theorem is one I and many of my peers recall ourselves returning to often when interacting at all with real analysis.
+
+We previously described the following proposition as showing that a continuous function maps intervals to intervals, but this must also be understood as an extension of the oft used analogy between continuous functions and functions whose graphs do not require lifting your pen from the page. That is, if you are to graph a function as $y= f(x)$ on an $x$-$y$ plane, an interval in the input corresponds to a continuous stretch of the $x$-axis, and we expect that if $f$ is continuous (and thus the line of its graph is a \squote{continuous line}), then the stretch of $y$-axis traversed through that stretch should also be one continuous interval.
+
+Here, preservation of intervals is given for closed intervals; a more specific version exists for open intervals (open sets really) with additional hypotheses, but otherwise fails in general. For example, the function $f(x) = x^2$ maps $(-1,1)$ to $[0,1)$ which is not preserving \emph{openness}.
+
+\begin{label proposition}[Preservation of Intervals]{PreservationOfIntervalsR}
+Let $a,b \in \reals$ such that $[a,b]$ is an interval and let $f\colon [a,b] \to \reals$ be a continuous function. Then there exists $c,d \in \reals$ such that $f([a,b]) = [c,d]$.
+\end{label proposition}
+
+\begin{my proof}{m}
+Let $F \subset \reals$ be the set defined $F = f([a,b])$. We aim to prove there exists $c,d$ such that $F = [c,d]$. Recall \hyperref[def:ROpenClosedInterval]{the definition of an interval} \begin{gather*}
+[c,d] = \{y \in \reals \mid c \le y \le d\}.
+\end{gather*}
+
+To that end, set $c = \inf(F)$ and $d=\sup(F)$ the supremum and infimum of $F$. We'll proceed first by assuming that $f(a) = c$ and $f(b) = d$, and then by using the proof when this is the case in order to show the general case.
+
+If $f(a) = c$ and $f(b) = d$, then in fact we satisfy the hypotheses for the intermediate value theorem. From this we may deduce that each $y \in [c,b]$, since it is \begin{gather*}
+f(a) = c \le y \le  d = f(b)
+\end{gather*}
+has some $x \in [a,b]$ such that $f(x) = y$. Let us then populate a set $A \subset \reals$ of all such $x$ predicted by the intermediate value theorem from each \begin{gather*}
+y \in [c,d] = [f(a), f(b)]
+\end{gather*}
+so that for all $x \in A$ we have $f(x) \in [c,d]$ and $f(A) = [c,d]$. Recall however that the intermediate value theorem does not merely say that there exists such an $x$, but also that this $x$ satisfies $x \in [a,b]$, so by construction $f(x) \in f([a,b]) = F$; more broadly, this means $f(A) \subseteq F$ since $A$ is constructed from all such $x$.
+
+Since $F = f([a,b])$ and $f(A) \subseteq F$, we have $A \subseteq [a,b]$ and we \emph{claim} that $A = [a,b]$. To substantiate that claim, we proceed by contradiction; if $A \subset [a,b]$ (strict subset relation) then $[a,b] \setminus A$ (recall \hyperlink{https://clockssugars.blog/appliuni/prelims/maththink.html\#maththink_4}{set minus notation}) must be a non-empty set. By the axiom of choice, there should exist $x \in [a,b] \setminus A$ in this counterfactual; but $x \in [a,b] \setminus A \subset [a,b]$ still has $f(x) \in F$ and thus \begin{gather*}
+f(a) = c = \inf(F) \le f(x) \le \sup(F) = d = f(b)
+\end{gather*}
+so $f(x)$ satisfies the hypotheses for the intermediate value theorem, placing this $x$ in $A$ as constructed. By contradiction, we conclude that $A = [a,b]$. So, knowing that $A = [a,b]$, and $f(A) = [c,d]$, we conclude that $f([a,b) = [c,d]$ as desired.
+
+Now consider the case where we do not know $f(a) = c$ and $f(b) = d$. Since $[a,b]$ is closed, and since closed sets \hyperref[pro:ClosedSetsClosedUnderLimitsR]{are closed under limits}, we have that all sequences in $[a,b]$ that converge, have their limit in $[a,b]$; together with the sequential characterization theorem and the definition of continuous functions, we know that all converging sequences $(x_n)_{n\in \nats}$ with $x_n \in [a,b]$ satisfy the following three facts \begin{gather*}
+\lim_{n\in \nats} x_n = x \in [a,b]\\
+\lim_{c \to x} f(c) = f(x) \\
+\lim_{n\in \nats}f(x_n) = f(x)
+\end{gather*}
+where we denote $x$ as the limit of $(x_n)_{n\in \nats}$.
+
+First, we'll deduce that $F$ is a closed set \hyperref[pro:ClosedSetsClosedUnderLimitsR]{since it is also closed under limits}; in order to do this consider that each $y\in F$, by the intermediate value theorem again, has its own $x \in [a,b]$ satisfying $f(x) = y \in F$. But this also means that any sequence $(y_n)_{n\in \nats}$ has a corresponding sequence $(x_n)_{n\in \nats}$ with $x_n \in [a,b]$ and thus its limit $x \in [a,b]$, thus $f(x) \in F$. So we know all convergent sequences in $F$ converge in $F$, thus it is a closed set. Knowing $F$ is closed, we also know that sequences converging to the supremum and infimum of $F$, i.e. $c,d$, also converge \emph{in} $F$ and thus $c,d \in F$.
+
+Following that thought, denote $x_c, x_d \in [a,b]$ as the points satisfying $f(x_c) = c$ and $f(x_d) = d$ respectively via the IVT again. By our above proof of for the case where $f(a) = c$ and $f(b) = d$, we know a restriction on the function \begin{gather*}
+f|_{[x_c,x_d]} \colon [x_c, x_d] \to \reals
+\end{gather*}
+(i.e. a new function with the same mapping, but a smaller domain) \emph{does} satisfy the hypotheses for that case, and thus $f([x_c,x_d]) = [c,d]$.
+
+In this case, what we know about $f([a,b]) = F$ is that it has \emph{infimum} and \emph{supremum} $c$ and $d$, i.e. $c$ and $d$ bound $F$, or $F \subseteq [c,d]$. This means we know $f([a,b]) \subseteq f([x_c, x_d])$. But we also know $[x_c,x_d] \subseteq [a,b]$, so $f([x_c,x_d]) \subseteq f([a,b])$. In order for these to both be true, we must conclude $f([x_c,x_d]) = f([a,b])$. But $f([x_c,x_d]) = [c,d]$ so really we conclude $f([a,b]) = [c,d]$ as desired.
+\end{my proof}
+
+One thing I invite you to be suspicious about in the above proof is our use of the intermediate value theorem to form the set we called $A$. Observe that we constructed $A$, which we ultimately showed to be an interval (and thus uncountably infinite), by placing each of its members into it with the intermediate value theorem, a theorem which takes a value and tells you something about its inverse under a continuous function. Although this is very much a concern for any constructive mathematics perspective, any such \emph{uncountable application of a theorem} of such a manner should make you question the soundness outside of classical mathematics.
+
+In this case, my understanding is that we left the realm of mathematics that could be made constructive at the intermediate value theorem.
+
+\subsection{Sequences of Functions: Pointwise and Uniform Convergence}
+
+The construction and analysis of sequences of functions is a strange one. Recall when we \hyperref[def:NSequenceOnR]{defined sequences}, we did so by saying that a sequence can be thought of as a function from $\nats$ to $\reals$. If we speak of sequences of real functions, i.e. something like $\reals \to \reals$ functions, then in a sense we speak of these sequences as $\nats \to (\reals \to \reals)$ objects, which should definitely make you think about what we saw in chapter one.
+
+In the context of chapter one, in particular \hyperlink{https://clockssugars.blog/appliuni/prelims/proptypes.html}{our discussion of type theory}, we established that functions of the form $\nats \to (\reals \to \reals)$ \hyperref[def:NondepProductTypeIntro]{usually equivalent} to those of the form $(\nats \times \reals) \to \reals$. Indeed this is true here; one can easily imagine a sequence of functions $(f_n)_{n\in \nats}$ addressed in such a way that we are only interested in its output if both the index in the sequence and the point at which $f_n$ should be evaluated are known. And yet the name is a hint; a \squote{sequence of functions} implies that we do in fact care about selecting an index first and obtaining a \emph{function} rather than a number.
+
+This order of application is significant. In our study of sequences, we speak of a limit as something that is tended towards as $n \to \infty$, which here would mean that our limit is a $\reals \to \reals$ function.
+
+The central point of this subsection will essentially be highlighting this, as this is the difference between pointwise and uniform convergence, which will be central to later questions about when we can move certain limits around, such as interchanging it with integrals. It comes down to: \squote{does the expression I am studying, in the context I am studying it, require that I forestall any knowledge of the point it is evaluated at?}
+
+\begin{label definition}[Sequences of Functions, Pointwise, and Uniform Convergence]{SequenceOfFunctionsConvRR}
+A sequence of functions is an orderd set of functions indexed by $\nats$, or equivalently, a function $\nats \to (A \to \reals)$ where $A \subset \reals$ which we write $(f_n)_{n\in \nats}$ and denote its elements $f_n \colon A \to \reals$ corresponding to the index $n$.
+
+We say that $(f_n)_{n\in \nats}$ \textbf{converges pointwise} on $A$ to $f \colon A \to \reals$ if for all $x \in A$, $\lim_{n\to \infty} f_n(x) = f(x)$, \hyperref[thm:SeqLimCharacterizationsR]{or equivalently}, \emph{for all $x\in A$, for all $\varepsilon > 0$, there exists $N_x \in \nats$ such that, for all $n \ge N_x$, $|f_n(x) - f(x)| \le \varepsilon$} (this is just \emph{for all $x\in A$} followed by a characterization of the limit, any will do).
+
+We say that $(f_n)_{n\in \nats}$ \textbf{converges uniformly} on $A$ to $f\colon A \to \reals$ if \emph{for all $\varepsilon > 0$, there exists $N \in \nats$ such that $n \ge N$ will imply that for all $x \in A$, $|f_n(x) - f(x)| \le \varepsilon$ holds}.
+\end{label definition}
+
+The central propositional difference in these two characterizations is essentially when you ask what point $x \in A$ matters. For pointwise convergence, we ask for $x$ first then effectively ask if the sequence of real numbers $(f_n(x))_{n\in \nats}$ converges. For uniform convergence, we ask for $x$ last, and in particular, require that given $\varepsilon$, our chosen $N \in \nats$ acts as the appropriate lower bound on $n$ to satisfy $|f_n(x) - f(x)| \le \varepsilon$ \emph{for all $x$}. The consequences of this can be seen in the following example.
+
+\begin{example}[Pointwise vs Uniform Convergence for $(x-1/n)^2$]{}
+Let $(f_n)_{n\in \nats}$ be defined on $\reals$ as \begin{gather*}
+f_n = \left(x - \frac{1}{n}\right)^2.
+\end{gather*}
+Examples such as this, where you can look further and further from $x=0$ to find counter examples to uniform convergence are easy demonstrations of the difference between pointwise and uniform convergence.
+
+Proving pointwise convergence is pretty easy; if we are given $x$ and need merely prove $\lim_{n\to \infty} f_n(x) = f(x)$ then the \hyperref[thm:AlgebraicLimitTheoremSequences]{algebraic limit theorem} will make short work of showing $(x-1/n)^2 = x^2 - 2x/n + 1/n^2$ converges to $x^2$. However, to illustrate out point, say we are given $x$ and we are given $\varepsilon > 0$. Then we may pick any $N_x > \max\{4x/\varepsilon,\sqrt{2/\varepsilon}\}$ (we are effectively applying the algebraic limit theorem manually) and we find that if $n \ge N_x$, we apply the \hyperref[thm:RTriangleInequality]{triangle inequality}, \begin{align*}
+\left| x^2 - \left( x - \frac{1}{n}\right)^2 \right| &=
+\left| x^2 - x^2 + \frac{2x}{n} - \frac{1}{n^2} \right| \\
+&= \left| \frac{2x}{n} - \frac{1}{n^2} \right| \\
+&\le \left| \frac{2x}{n} \right| + \left| \frac{1}{n^2} \right|
+\end{align*}
+and with $n \ge N_x \ge 4x/\varepsilon$ \emph{and} $n \ge N_x \ge \sqrt{2/\varepsilon}$, we can further refine this by exploiting \hyperref[def:MonotonicFunction]{monotonicity} of $1/n$ and $1/n^2$ \begin{align*}
+&\le \left| \frac{2x}{4x / \varepsilon} \right| + \left| \frac{1}{2/\varepsilon} \right| \\
+&= \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\end{align*}
+
+Notice however that to do this, we had to define $N_x \in \nats$ using $x$. This does not work for uniform convergence; while in the pointwise limit definition, $x$ had already been chosen by the time we needed to show that a proper $N$ existed, in the uniform convergence limit, $x$ \emph{is not} chosen at the time we need to select $N$ but \emph{after} that.
+
+This propositional difference has more intuitive consequences for us to understand, especially in this example. Let's say we were trying to show uniform convergence for $f_n = (x-1/n)^2$. Let's say we are given our $\varepsilon > 0$, and say indeed we did find some $N\in \nats$ and we were verifying some particular $n_0 \ge N$. What we would find is that, with that $n_0$, there would exist some $x$ that is sufficiently large enough that $|2x/n_0 - 1/n_0| \le \varepsilon$ becomes violated. In fact, we can simply pick as large an $x$ as we need for any given $n > N$, for all $N \in \nats$ such that this inequality will always find its counter example.
+
+If you want to interpret this visually, picture the two graphs $y= x^2$ and $y = (x-1/n_0)^2$ (or indeed plot them on a graphing software), pick some maximum vertical distance you are willing to tolerate between their lines, and then simply move far enough to the right that this maximum tolerance is violated. This will always be possible no matter how great a tolerance you select.
+\end{example}
+
+This example stays with me somewhat, as it is a very obvious reminder that uniform convergence is easily falsified if two properties are true: that the domain of the sequence of functions is unbounded (i.e. we used $\reals$ in the above example instead of, say, $[0,1]$), and the function increases (or decreases) faster as it moves away from a point (here, $x=0$). That is not to say that these are the necessary conditions to falsify uniform convergence, but they are clearly sufficient as demonstrated above.
+
+Another way to interpret the consequences of this above is perhaps to consider when it is possible or not possible, for some sequence of functions $(f_n)_{n\in \nats}$, to say something such as \begin{gather*}
+\lim_{x \to p} \lim_{n\to\infty} f_n(x) = \lim_{n\to\infty} \lim_{x \to p} f_n(x).
+\end{gather*}
+In the righthand expression, we can imagine first evaluating each of the limits $x \to p$, and what we are left with (let us say for simplicity of notation that $p$ is in the domain of each $f_n$) is a limit on the sequence of real numbers $(f_n(p))_{n\in \nats}$; neither of these limits actually pose a problem for us then so long as $(f_n)_{n\in \nats}$ converges pointwise.
+
+However the left hand side is a different matter. We have left things ambiguous here by simplying using the $\lim_{n\to\infty}$ notation, but let us consider what this expression would mean given different meanings of the limit. If this implies a uniform limit, and indeed $(f_n)_{n\in \nats}$ converges, then it is true that we have no problem, we simplify that side to $\lim_{x \to p} f(x)$ and proceed. If it is merely pointwise, then an example like $(x-1/n)^2$ may still work, but there are others that do not, such as $1/x^n$.
+
+\begin{example}[Pointwise vs Uniform Convergence for $1/x^n$]{}
+The key property of the sequence $(f_n)_{n\in nats}$ defined \begin{gather*}
+f_n(x) = \frac{1}{x^n}
+\end{gather*}
+on the domain $[1,\infty)$ we are concerned with is that it has no uniform limit but a discontinuous pointwise limit \begin{gather*}
+f(x) = \left\{ \begin{matrix} 1 & x=1 \\ 0 & \text{else} \end{matrix}\right. .
+\end{gather*}
+We can prove this for the two different cases of $x$. If $x = 1$, then we are trying to show $\lim_{n\to\infty} f_n(x) = f(x)$, but this is really just $\lim_{n\to\infty} 1/1^n = 1$, which is obviously true. If $x > 1$, then, writing $f_n = 1/x^n$ as instead $\lim_{n\to\infty} x^{-n}$ with $x > 1$, it resembles instead our example that \hyperref[exa:ConvergenceofTwotothenInR]{$2^{-n}$ converges to zero} and is indeed proved almost identically.
+\end{example}
+
+This is example is immediately problematic for our earlier proposed equation. Say we chose $p=1$; then the right hand side is, as we described earlier, evaluated first in its inner limit to $\lim_{x \to p}f_n(x)=1$ (we know this since each $1/x^n$ is continuous on $[1,\infty)$) and then taken as a limit of the sequence of real numbers $1 \to 1$ as $n \to \infty$. On the left hand side, the inner limit $\lim_{x \to p}f_n(x) = f(x)$ establishes our discontinuous function. The discontinuity at $1$ then means that any $0 \le \varepsilon < 1$ will fail to ever find a satisfactory $\delta > 0$ or open set or otherwise much in the way $H : \reals\setminus \{0\} \to \reals$ did just before our discussion of \hyperref[def:RContinuousFunctions]{continuous functions} earlier in the section.
+
+We show in the following result that it is precisely uniform convergence that guards us from this issue, but first we must establish formally that uniform limits are \emph{stronger} statements than pointwise convergence.
+
+\begin{label lemma}[Uniform limits are Pointwise]{UniformImpliesPointwiseInR}
+Let $(f_n)_{n\in \nats}$ be a sequence of functions on $A \subseteq \reals$ converging uniformly to $f\colon A \to \reals$. Then it converges pointwise to $f \colon A \to \reals$.
+\end{label lemma}
+
+\begin{my proof}{m}
+This is ultimately an exercise in propositional manipulation. Say we are given $x \in A$ and $\varepsilon > 0$ to prove pointwise convergence; we'll put $x$ to the side for now and pass $\varepsilon$ to our known uniform convergence, obtaining $N \in \nats$ so that when $n \ge N$, we know that for all $x \in A$, $|f_n(x) - f(x)|\le \varepsilon$. So, taking that proposition $\forall x \in A, |f_n(x) - f(x)|\le \varepsilon$ that follows from $n \ge N$, we propose $N$ as our $N\in \nats$ for pointwise convergence and then give the previous proposition the $x$ we had put to the side and obtain $|f_n(x) - f(x)|\le \varepsilon$ which we need to finish our proof of pointwise convergence. We are done.
+\end{my proof}
+
+\begin{label theorem}[Uniform Limits Preserve Continuity]{ContinuityOfUniformLimitInR}
+Let $(f_n)_{n\in \nats}$ be a sequence of functions on $A \subseteq \reals$ such that each $f_n\colon A \to \reals$ is \hyperref[def:RContinuousFunctions]{continuous} at $p \in A$. If $(f_n)_{n\in \nats}$ converges uniformly to $f$ on $A$, then $f$ is continuous at $p$. Applying this to each $p\in B \subset A$, if $f_n$ is continuous on $B$ then $f$ will be continuous on $B$, and if $f_n$ is continuous for all $A$ then $f$ is continuous on $A$.
+\end{label theorem}
+
+\begin{my proof}{m}
+We'll prove continuity of $f$ at $p\in A$ using the typical definition of continuity as characterized by the \hyperref[pro:EquivalentMetricFuncLimitsR]{relaxed epsilon-delta}, leaning on this definition of continuity for $f_n$ as well as the definition of uniform convergence which are both assumed true by hypothesis. We'll also need pointwise convergence at $p$, but \ref{lem:UniformImpliesPointwiseInR} gives us this from uniform convergence.
+
+We'll apply the \hyperref[thm:RTriangleInequality]{triangle inequality} twice, building the inequality \begin{align*}
+|f(x) -f(p)| &\le |f(x) - f_n(x)| + |f_n(x) - f(p)| \\
+&\le |f(x) - f_n(x)| + |f_n(x) - f_n(p)| + |f_n(p) - f(p)|
+\end{align*}
+Say we are given some $\varepsilon > 0$. We need to establish some $N\in \nats$ such that $|f(x)-f(p)| \le \varepsilon$, but we know we may pass $\varepsilon/3$ to our knowledge of each of: the uniform convergence of $f_n \to f$ as $n \to \infty$ giving us $N_U$; the continuity of each $f_n(x) \to f_n(p)$ as $x \to p$ giving us $N_C$; and the pointwise convergence of $(f_n)_{n\in \nats}$ at the point $p$ giving us $N_P$. For our proof of continuity of $f$, we set $N = \max\{N_U,N_C,N_P\}$ so that $n \ge N$ implies $n \ge N_U$, $n \ge N_C$ and $n \ge N_P$. Since these $N_{\text{etc.}}$ are obtained by giving each of these limits $\varepsilon /3$, we get \begin{align*}
+|f(x) -f(p)| &\le |f(x) - f_n(x)| + |f_n(x) - f_n(p)| + |f_n(p) - f(p)| \\
+&\le \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} \\
+&= \varepsilon
+\end{align*}
+as desired.
+\end{my proof}
+
+The bulk of useful theorems and tools to say about uniform limits will arrive later, often involving various definitions of integration and differentiation, and so there is actually little more to say here beyond trying to get an intuitive sense early for the different ways we can take limits of functions and why they might mean quite different things.
+
+We can however, before we finish, establish a Cauchy criterion for series, which if you read the appendix on series convergence, often proves to be a very helpful tool.
+
+\begin{label theorem}[Uniform Cauchy Criterion]{CauchySeqOfFuncsR}
+Let $(f_n)_{n\in \nats}$ be a sequence of $f_n\colon A \to \reals$ functions for some $A \subseteq \reals$. $(f_n)_{n\in \nats}$ converges uniformly if and only if \emph{for all $\varepsilon > 0$ there exists $N \in \nats$ such that for all $m,n \ge N$, and for all $x \in A$, we have $|f_m(x) - f_n(x)| \le \varepsilon$}.
+\end{label theorem}
+
+\begin{my proof}{m}
+First let us show that the Cauchy criterion implies uniform convergence. We begin by establishing a target for convergence, which is the function $f \colon A \to \reals$ defined \begin{gather*}
+f(x) = \lim_{n\to\infty} f_n(x)
+\end{gather*}
+i.e. the pointwise limit, which we know to exist since, at a fixed $x\in A$, the uniform Cauchy criterion becomes the \hyperref[def:CauchyCriterionRSeq]{standard Cauchy criterion} for the real number sequence $(f_n(x))_{n\in \nats}$, and by \ref{ConvergenceOfCauchySequencesInR} each such Cauchy sequence converges.
+
+Now to show uniform convergence, presume we are given some $\varepsilon > 0$, and pass this $\varepsilon$ to the uniform Cauchy criterion so we may obtain and use its $N \in \nats$ where $m,n \ge N$ implies for all $x\in A$, $|f_m(x) - f_n(x)|\le \varepsilon$, as our $N \in \nats$ for uniform convergence.
+
+We aim to show that for all $n \ge N$ and for all $x\in A$, we satisfy $|f(x) - f_n(x)| \le \varepsilon$, so say we are given some $n \ge N$ and a $x\in A$ to show this for. Then with that $n$ and $x$ fixed, define two sequences \begin{align*}
+a_m := |f_m(x) - f_n(x)| \\
+b_m := \varepsilon
+\end{align*}
+where $b_m$ is a constant sequence converging naturally to $\varepsilon$. The \hyperref[thm:OrderLimitTheoremSequences]{order limit theorem} tells us that since $|f_m(x) - f_n(x)| \le \varepsilon$ for all $m > N$ (the order limit theorem still holds if we skip the first $N$ since \hyperref[cor:SubsequenceLimitTheorem]{subsequences preserve limits}), their limits will also preserve this ordering, giving us \begin{gather*}
+|f(x) - f_n(x)| \le \varepsilon
+\end{gather*}
+for our fixed $n$ and $x$. Since of course we can do this for all $n> N$ and $x$, we satisfy the uniform convergence requirements.
+
+For the other direction, we presume uniform convergence and must prove the uniform Cauchy criterion. So presume we are given some $\varepsilon > 0$. We give to our uniform convergence $\varepsilon/2$, obtaining that there exists $N\in \nats$ such that for all $n \ge N$ (and indeed for all $m \ge N$) and all $x \in A$, $|f_n(x) - f(x)|\le \varepsilon/2$ (and trivially by relabelling, also $|f_m(x) - f(x)|\le \varepsilon/2$). 
+
+Our reasoning now follows an expedited version of that in the proof of \ref{CauchySequenceProperties} b. Say we are given some $m,n > N$ and some $x \in A$. By the \hyperref[thm:RTriangleInequality]{triangle inequality}, we establish \begin{align*}
+|f_m(x) - f_n(x)| &\le |f_m(x) - f(x)| + |f_n(x) - f(x)| \\
+&\le \frac{\varepsilon}{2} + \frac{\varepsilon}{2} \\
+&= \varepsilon 
+\end{align*}
+We are done.
+\end{my proof}
+
+
+
+
+
+\subsection{Section Appendix: Divergence to Infinity and Series}
+
+We'll use this part of the section to tie up some loose ends with regards to limits. In particular, we are yet to give a description of what it could mean for a sequence to diverge specifically to infinity, rather than degenerate cases of divergence such as $1,0,1,0,...$ and other sequences that simply fail to land anywhere.
+
+It will also prove useful for later to lay down the tools for studying \emph{series}, that is, the sums of accumulated sequence elements, and thus infinite sums. These will infinite sums feature prominantly in analytic mathematics but are often a victim of physicists, engineers and the like relaxing rigor. Though their importance often goes unthanked, and perhaps rightfully so for how boring they can be, it will prove immensely useful to establish a formal study of series at least for reference later.
+
+\subsubsection{Divergence to Infinity}
+
+Despite my constant refrain that infinity is not a real number, there is a sense in which this has been a persistent bit of misdirection. Infinity is not a \emph{Real number}, in the sense that we agree $\infty \notin \reals$, and if we were to go back on that then our new real numbers would not satisfy the axioms we require of real numbers, such as always being able to reasonably satisfy various binary operations. We would not be meaningfully able to answer \squote{what is $\infty - \infty$} or \squote{what is $\infty \div \infty$}.
+
+And yet, if we do construct a set with such an infinity (this is usually called $\bar \reals$, spoken \squote{R bar} or \squote{extended reals}, for reasons we will explain in later sections), weakening of course the properties of various operations as discussed above, we can still assign a number of meaningful properties. For instance, it is clear that we want that for all real numbers $x \in \reals$, we have $x < \infty$.
+
+Although we are yet to full-throatedly discuss topology, we have already discussed in detail the properties of open sets and their roles in limits, and here we can apply some intuition to decide meaningful rules about what it would mean for a sequence to converge to infinity. Let us remind ourselves of \hyperref[thm:SeqLimCharacterizationsR]{the open interval definition of the limit}.
+
+\begin{theorem}
+Let $(a_n)_{n \in \nats}$ be a sequence and $a \in \reals$ a number. Then the following statements are equivalent. \begin{itemize}
+\item $\displaystyle{\lim_{n\to \infty} a_n = a}$
+\item ...
+\item for all open intervals $(x,y)$ such that $a \in (x,y)$, there exists $N \in \nats$ such that for all $n > N$, we have $a_n \in (x,y)$
 \end{itemize}
+\end{theorem}
 
-\subsection{Section Appendix: Series, and Pointwise/Uniform Convergence}
-(WIP)
+Most of the characterizations of the limit given in the original theorem kind of break down when we try to imagine the limit $a \in \bar \reals$ is $a = \infty$, for instance we cannot reason about $|a_n - \infty|$ and we certain
+ly cannot prove it is less than some $\varepsilon$. Strictly speaking, it is difficult even to imagine in the definition singled out above since we would need $\infty \in (x,y)$ for some $x,y \in \bar \reals$.
+
+But in this case, there is a trick if we pay attention to why we were doing any of these steps. In particular, recall in the \hyperref[def:OpenClosedSetsInR]{definition of open sets} that a set is open if for any point inside it, there exists an interval centered at that point with any radius $\varepsilon > 0$. A funny thing happens then, for an interval $(x,\infty]$, an interval that is exclusive on its finite side and inclusive of its infinite end, in which it remains technically open. This is true for all the same reasons $(x,\infty)$ would be considered open, but if we choose the point $\infty \in (x,\infty]$, then an interval $(\infty - \varepsilon, \infty + \varepsilon)$, assuming typical reasoning about infinity, would be an interval written $(\infty,\infty]$. Its members would have to be elements $t \in \bar \reals$ which satisfy both $t \le \infty$ and $t > \infty$, however the latter condition cannot be satisfied, so this interval is the empty set, trivially satisfying the open interval requirement. \begin{gather*}
+(\infty, \infty] = \emptyset \subset (x, \infty]
+\end{gather*}
+So in fact, this is an open set under the way we have been reasoning so far. Accordingly, we can deduce a reasonable definition for divergence to infinity along these lines, although we will obtain tools to generalize this in later sections.
+
+\begin{label definition}[Divergence To Infinity]{DivergenceToInfinitySeqOpenR}
+Let $(a_n)_{n\in \nats}$ be a sequence. We say that the sequence diverges to infinity and write $\lim_{n \to \infty} a_n = \infty$ if
+
+\emph{for all open intervals $(M,\infty]$, with $M \in \reals$, there exists $N \in \nats$ such that for all $n > N$, $a_n \in (M,\infty]$}.
+
+Alternatively, we can say that the sequence diverges to negative infinity and write $\lim_{n \to \infty} a_n = -\infty$ if \emph{for all open intervals $[-\infty, M)$, with $M \in \reals$, there exists $N \in \nats$ such that for all $n > N$, $a_n \in [-\infty,M)$}.
+\end{label definition}
+
+Notice above that we have applied almost literally the open interval characterization of the limit, except that we have swapped the $a \in (x,y)$ limit-in-the-interval requirement for simply saying the interval is $(x,\infty]$ (or $[-\infty,x)$). This is because even if we were to say the interval was free to be any open interval with $\infty \in I$, we would end up with only one end free, the $M$, insisting $(M,P]$ has $M,P \in \bar \reals$ and that $P$ just always happens to be $\infty$.
+
+With this, we desire a few things: proof that this form of the limit can be stated in a form closer to what we actually use in proofs, and a version of this definition that works for the limit of functions at a point.
+
+\begin{label proposition}[Characterizations of Divergence To Infinity]{DivergenceToInfinitySeqEpsNR}
+Let $(a_n)_{n\in \nats}$ be a sequence. The following statements are equivalent.\begin{itemize}
+\item $(a_n)_{n\in \nats}$ \hyperref[def:DivergenceToInfinitySeqOpenR]{diverges to infinity}
+\item for all $M \in \reals$, there exists $N \in \nats$ such that for all $n > N$, $a_n > M$
+\item for all $M \in \reals$, there exists $N \in \nats$ such that for all $n \ge N$, $a_n \ge M$
+\end{itemize}
+Analogously, the following statements are also equivalent.\begin{itemize}
+\item $(a_n)_{n\in \nats}$ \hyperref[def:DivergenceToInfinitySeqOpenR]{diverges to negative infinity}
+\item for all $M \in \reals$, there exists $N \in \nats$ such that for all $n > N$, $a_n < M$
+\item for all $M \in \reals$, there exists $N \in \nats$ such that for all $n \ge N$, $a_n \le M$
+\end{itemize}
+\end{label proposition}
+
+\begin{my proof}{m}
+The primary objective of this proof will be to demonstrate equivalence between the definition of divergence to infinity as we have simply insisted above, and the definition of divergence given in the proposition using \squote{strictly less than}. We will give a little bit of afterthought by reference to the proof of \ref{thm:SeqLimCharacterizationsR} to weaken that definition to the \squote{less than or eqaul to} form.
+
+First, let us prove the first statement implies the second. Without loss of generality, we proceed with the divergence to positive infinity case, since the proof for negative infinity is very similar. However this shows to be primarily an exercise in rereading the definition in a different light.
+
+By hypothesis we know that for all open intervals $(M,\infty]$ with $M \in \bar \reals$, there exists $N \in \nats$ such that for all $n > N$, $a_n \in (M, \infty]$. Observe immediately that the latter statement is equivalent to $a_n > M$ if we extend \ref{def:ROpenClosedInterval} for the inclusive infinity. So if we are given a $M \in \reals$ and asked to show that there exists $N \in \nats$ such that $n > N$ implies $a_n > M$, we are immediately able to do so by passing that $M$ to our hypothesis divergence-to-infinity, obtaining the rest of the proposition.
+
+The reasoning above shows that most of the converse is already proved since they are nearly equivalent statements. We essentially only need to say that if we are given some open interval in $\bar \reals$ that starts at $M \in \reals$ and goes to infinity inclusively,  then we make take that $M$ and use it in our other characterization of divergence to infinity.
+
+As for showing that we may weaken the strictly-greater-thans to greater than or equal to, a similar argument follows to the one we used in \ref{thm:SeqLimCharacterizationsR}. To show form two implies form three, we use the same $M$ in both cases and say that $N_3$ we want to show exists is $N_3 = N_2 + 1$ since then $n > N_2$ is equivalent to $n \ge N_3$, and this gives us $a_n > M$ from the hypothesis divergence to infinity.
+
+To show form three implies form two, we need only select an $M_3$ that is strictly greater than the $M_2$ we are given. Doing this means that the hypothesis of divergence to infinity in form three will give us $n \ge N$ implies $a_n \ge M_3 > M_2$. So, setting $M_3 = M_2 + 1$ (or any other positive constant for that matter), we obtain an $N \in \nats$ such that when $n \ge N$ (which also satisfies $n > N$ and thus $a_n \ge M_3$), we get $a_n > M_2$ by transitivity through $M_3$.
+\end{my proof}
+
+Before we construct a notion of divergence to infinity for functions, we should verify that this notion of divergence to infinity implies that the sequence \emph{does not converge} in the typical sense; it would be pretty strange if divergence to infinity looked like our previous notion of convergence to a point.
+
+\begin{label proposition}{DivergenceToInfIsNotConvInR}
+Let $(a_n)_{n\in \nats}$ be a sequence which diverges to infinity. Then it does not converge.
+\end{label proposition}
+
+\begin{my proof}{m}
+Earlier in this section we performed a propositional negation of convergence of a function; rather than labor a propositional negation of convergence of a sequence, we'll simply do this by contradiction since the the statements are nearly in direct contradiction anyway.
+
+Assume for the sake of contradiction that $(a_n)_{n\in \nats}$ diverges to infinity and converges to a point $\lim_{n\to\infty} a_n = a \in \reals$. By \ref{thm:SeqLimCharacterizationsR} take the limit in the \emph{proper limit} form, and take the divergence to infinity in its own strictly greater than form. Then for any $\varepsilon > 0$, we have a $N_\varepsilon \in \nats$ such that when $n > N_\varepsilon$, we have $|a_n - a| < \varepsilon$, or $a_n \in (a - \varepsilon, a + \varepsilon)$. Set $M = a + \varepsilon$. Then we also have $N_M \in \nats$ such that for all $n > N_M$, $a_n > M = a + \varepsilon$.
+
+Now consider three cases (splitting on \hyperref[def:RealNumberAxioms]{trichotomy of ordering RNOA1}) for $N_\varepsilon$ and $N_M$. If $N_\varepsilon = N_M$, then flatly we have asserted $a_n > a + \varepsilon$ and $a_n \in (a - \varepsilon, a + \varepsilon)$ which are in immediate contradiction for any $n > N_\varepsilon = N_M$. If $N_\varepsilon > N_M$, then $n > N_\varepsilon > N_M$ so both $a_n \in (a - \varepsilon, a + \varepsilon)$ and $a_n > a + \varepsilon$ should be true, and the same argument follows. If $N_M > N_\varepsilon$, then for all the same reasons, when $n > N_M > N_\varepsilon$ we still get the contradiction above.
+\end{my proof}
+
+For now, we will introduce a notion of divergence to infinity for functions, then leave further inquiry of this matter to a time when we have developed a theory of metric spaces and topology. However, we may ostensibly repeat the process we used to obtain the definition of divergence to infinity for sequences, that is, analysing more topological notions of the limit and applying them to the extended reals $\bar \reals$.
+
+We'll use characterization b in \ref{pro:EquivalentMetricFuncLimitsR} here, but it should be clear from what we did for sequences how to construct a notion of divergence to infinity using the other characterizations too.
+
+\begin{definition}[Divergence To Infinity for Real Functions]
+Let $f \colon A \to \reals$ be a function with domain $A \subset \reals$ which has $p\in \reals$ as a \hyperref[pro:ClosedSetsClosedUnderLimitsR]{limit point}. We say that $f$ diverges to infinity at $p$ if for all $M \in \reals$ there exists an open set $U \subset \reals$ around $p \in U$ such that \begin{gather*}
+f\big((U \cap A) \setminus \{p\} \big) \subseteq (M,\infty].
+\end{gather*}
+
+We may also say it diverges to negative infinity at $p$ if for all $M \in \reals$ there exists an open set $U \subset \reals$ around $p \in U$ such that \begin{gather*}
+f\big((U \cap A) \setminus \{p\} \big) \subseteq [-\infty, M).
+\end{gather*}
+\end{definition}
+
+\subsubsection{Series}
+
+Although the name has a much more generic use in common language, in mathematics one should understand the word series only to mean a sequence defined as the sum of some other sequence. More specifically...
+
+\begin{label definition}[Series]{NSeriesInR}
+Let $(a_n)_{n\in \nats}$ be a sequence in $R$. Then we may define a new sequence which we call a \textbf{series} $(s_n)_{n\in \nats}$ defined \begin{gather*}
+s_n = a_1 + \dots + a_n = \sum_{k=1}^n a_n.
+\end{gather*}
+Sometimes $\sum a_n$ or $\Sigma a_n$ may be used to denote the series $(s_n)_{n\in \nats}$ induced from the sequence $(a_n)_{n\in \nats}$. Additionally, if $s_n \to s$ as $n\in \nats$, we may write not only $\lim_{n\to \infty} s_n = s$ but define the notation \begin{gather*}
+\sum_{n=1}^\infty a_n := \lim_{n\to \infty} \sum_{k=1}^n a_k = s
+\end{gather*}
+to think of a \squote{sum to infinity}. This \squote{infinite sum} should be thought of exactly as shorthand for the limit of a series.
+\end{label definition}
+
+Our principle interest in series, besides their extremely common (although thankless) use, is that much can be known about the convergence of a series from properties of the underlying sequence. For instance, by example to the \hyperref[thm:MonotoneConvergenceTheoremRSeq]{monotone convergence theorem}, we could imagine a sequence which is monotone increasing because it represents the series of an underlying sequence being summed. In this case, the idea that the series is monotone increasing would imply that all terms in the sequence being summed are positive, and the fact that the series is bounded should intuitively mean that the sequence underlying tends to zero. Indeed we can formalize this in various forms.
+
+\begin{label proposition}{BoundedSeriesConvergeR}
+Let $(a_n)_{n\in \nats}$ be a sequence with positive terms (i.e. $a_n > 0$ for all $n \in \nats$) and $\left( \Sigma a_n \right)_{n\in \nats}$ it's series $\Sigma a_n = \sum_{m=1}^n a_m$. Then $\left(\Sigma a_n \right)_{n\in \nats}$ converges \emph{if and only if} $(\Sigma a_n)_{n\in \nats}$ is a bounded sequence.
+\end{label proposition}
+
+\begin{my proof}{m}
+One direction of this proof, that boundedness implies convergence, follows simply from the \hyperref[thm:MonotoneConvergenceTheoremRSeq]{monotone convergence theorem}, since when $m > n$, \begin{align*}
+& \Sigma a_m= \Sigma a_n + \sum_{i = n+1}^m a_i \\
+\implies & \Sigma a_m \ge \Sigma a_n
+\end{align*}
+so we satisfy monotonicity by hypothesis of $(a_n)_{n\in \nats}$ being positive and thus apply the \hyperref[thm:MonotoneConvergenceTheoremRSeq]{MCT}.
+
+For the converse, we actually use the simple fact that \hyperref[pro:BoundednessOfConvergentSequences]{convergent sequences are bounded}, and our proof is done.
+\end{my proof}
+
+There is also an opportunity to do something similar to the \hyperref[thm:SeqSqueezeTheorem]{squeeze theorem} for series in which we use one series to bound another in order to learn about its convergence.
+
+\begin{label proposition}[Comparison Test]{ComparisonTestSeriesR}
+Let $(a_n)_{n\in \nats}$ and $(b_n)_{n\in \nats}$ be two sequences satisfying $0 \le a_n \le b_n$ for all $n \in \nats$. Then the following hold \begin{itemize}
+\item $(\Sigma a_n)_{n\in \nats}$ converges if $(\Sigma b_n)_{n \in \nats}$ converges.
+\item If $(\Sigma a_n)_{n\in \nats}$ does not converge then $(b_n)_{n\in \nats}$ does not converge.
+\end{itemize}
+\end{label proposition}
+\begin{my proof}{m}
+The second statement must be understood as the \hyperref[thm:PropNegationRules]{contrapositive} of the first, so we do not need to prove it separately.
+
+Assume by hypothesis that $(\Sigma b_n)_{n\in \nats}$ converges and that for all $n\in \nats$, $0 \le a_n \le b_n$, and aim to show $(\Sigma a_n)_{n\in \nats}$ converges. We wish to apply \ref{pro:BoundedSeriesConvergeR} but require for that result that the underlying sequences are strictly positive, while instead we have that they are non-negative by $0 \le a_n \le b_n$. Consider two cases then for either of the given sequences: either the number of times the underlying sequence is zero exactly is finite, or it is countably infinite. In the latter case, if the sequence eventually becomes a constant sequence of zeroes, the series converges constantly, and we obtain the desired convergence result automatically. If either the the zeroes are countably infinite but transient, or indeed if they are finite, we may take a subsequence which removes all zeroes, and this will amount to the series simply not double-counting certain entries where $0 < a_n \le b_n$ is true. That is, without loss of generality, we may assume $0 < a_n \le b_n$ and apply \ref{pro:BoundedSeriesConvergeR} as desired, since it is either true, or in any other case its consequences for the purposes of this proof are implied.
+
+By \ref{pro:BoundedSeriesConvergeR} we know that the convergence of $(\Sigma b_n)_{n\in \nats}$ implies it is a bounded series. By $0 \le a_n \le b_n$ it is trivial to show \hyperref[thm:ProofByInduction]{inductively} for each $n$ that \begin{gather*}
+0 \le \sum_{i=1}^n a_i \le \sum_{i=1}^n b_i
+\end{gather*}
+by beginning with base case $0 \le a_1 \le b_1$ and adding the inequality $0 \le a_{n+1} \le b_{n+1}$ at each iteration. Knowing this together with the fact $(\Sigma b_n)_{n\in \nats}$ is a bounded series implies that $(\Sigma a_n)_{n\in \nats}$ is a bounded series. By \ref{pro:BoundedSeriesConvergeR}, this boundedness together with $0 < a_n \le b_n$ implies convergence for $(\Sigma a_n)_{n\in \nats}$.
+\end{my proof}
+
+The undergraduate level theory around series revolves around a few of these \squote{tests} that each give insight about when we can know a series converges.
+
+\begin{label proposition}[$n$-th Term Test]{NthTermTestR}
+If $(a_n)_{n\in \nats}$ does not converge to $0$, then $(\Sigma a_n)_{n\in \nats}$ will not converge. Contrapositively (i.e. this is the same statement) when $(\Sigma a_n)_{n\in \nats}$ converges, the underlying sequence $(a_n)_{n\in \nats}$ converges to zero.
+\end{label proposition}
+
+\begin{my proof}{m}
+Proceed by contradiction on the mentioned contrapositive, i.e. take as hypothesis that $(\Sigma a_n)_{n\in \nats}$ converges, but that $(a_n)_{n\in \nats}$ does not converge to zero. Define a new sequence $(s_n)_{n\in \nats}$ which we define to satisfy $s_n = \Sigma a_{n+1}$, the subsequence of the series which starts one term late. Due to the \hyperref[thm:SubsequenceLimitTheoremR]{subsequence limit theorem} both $(\Sigma a_n)_{n\in \nats}$ and its subsequence $(s_n)_{n \in \nats}$ must converge on the same limit $L$.
+
+But by the \hyperref[thm:AlgebraicLimitTheoremSequences]{algebraic limit theorem}, \begin{gather*}
+\Sigma a_n - s_n \to L-L = 0,\end{gather*} as $n \to \infty$ and since the difference of the series $\Sigma a_n - s_n = a_n$ by construction, we have $a_n \to 0$, contradicting our earlier hypothesis.
+\end{my proof}
+
+The $n$'th term test, while giving useful intuition about the nature of converging series, will also act more often than not as as falsifying test. That is, it is not that convergence to zero of a sequence implies that its series is convergent, but rather that the only real tool we have obtained here is the ability to falsify convergence of the series through study of the sequence.
+
+For the following theorems/series tests, it will serve us well to adapt the previous correspondance we found between sequences that converge to some point and sequences that converge on themselves, what we called \hyperref[def:CauchyCriterionRSeq]{Cauchy sequences}. That is, we showed previously in \ref{pro:CauchySequenceProperties} some properties of Cauchy sequences, culminating in a proof that \hyperref[thm:ConvergenceOfCauchySequencesInR]{they always converge}. We will see that a similar property holds for series with a novel presentation.
+
+\begin{label theorem}[Cauchy Criterion for Series]{CauchyCriterionForSeriesR}
+Let $(\Sigma a_n)_{n\in \nats}$ be a series. It converges in $\reals$ if and only if for any $\varepsilon > 0$, there exists $N \in \nats$ such that, for all $m,n\in \nats$ such that $m \ge n \ge N$, we have $| a_n + ... + a_m| \le \varepsilon$.
+\end{label theorem}
+
+\begin{my proof}{m}
+This is in fact the same Cauchy criterion we explored previously applied to the sequence $(s_n)_{n\in \nats}$ for which $s_n = \Sigma a_n$. That is, without loss of generality, assume we have only the standard Cauchy criterion on $(s_n)_{n\in \nats}$, where for all $\varepsilon > 0$ there exists $N \in \nats$ such that for all $m,n \ge N$, we have $|s_m - s_n| \le \varepsilon$.
+
+Then in the course of proving the above criterion implies convergence, let us say we are given a $\varepsilon > 0$, and use the same $\varepsilon$ for the Cauchy criterion on $(s_n)_{n\in \nats}$; we then take the $N \in \nats$ induced by hypothesis and use it for the Cauchy criterion as well. Then to prove the Cauchy criterion above, we take our $m \ge n$ given by hypothesis and show that the Cauchy criterion $m,n \ge \nats$, $|s_m - s_n|\le \varepsilon$ is equivalent to the hypothesis \begin{align*}
+\varepsilon \ge &\left| \sum_{i=1}^m a_i - \sum_{i=1}^n a_i\right| \\
+= & \left| \sum_{i=n}^m a_i\right| \\
+= & \left| a_n + ... + a_m \right|
+\end{align*}
+as desired. This means that the hypothesis implies $(\Sigma a_n)_{n\in \nats}$ is Cauchy, and thus that it converges \hyperref[thm:ConvergenceOfCauchySequencesInR]{by way of being a Cauchy sequence}.
+
+For the converse direction, if we assume convergence by hypothesis then \ref{def:CauchyCriterionRSeq} indeed shows that $(\Sigma a_n)_{n\in \nats}$ is Cauchy, and so once again the above argument, in which we demonstrate in particular, equivalence of the two conditions, applies. That is, the only difference which we smoothed over for the above case, was that for the Cauchy criterion to imply this hypothesis, we must know that whether $m \ge n$ or $n \ge m$ does not truly matter. Indeed, we may swap the symbols freely due to the absolute value operation, so we're fine.
+\end{my proof}
+
+We must at this point highlight a critical example which will indicate why we make certain considerations about series. That is, we must consider the sequences which converge to zero but whose series do not converge. The classic example of this is the sequence $(1/n)_{n\in \nats}$.
+
+\begin{label example}[Divergence of the Harmonic Series]{DivergenceOfHarmonicSeries}{}
+The harmonic series is the name for a series formed from the underlying sequence $(1/n)_{n\in \nats}$, i.e. defined \begin{gather*}
+H_n := \sum_{i=1}^n \frac1n.
+\end{gather*}
+Proof that the series \hyperref[def:DivergenceToInfinitySeqOpenR]{diverges to infinity} is attributed to \hyperlink{https://en.wikipedia.org/wiki/Nicole_Oresme}{Nicole Oresme}. This is not an immediately intuitive result however its consequence is significant since, one tends to feel that it is almost the threshold series that sits between the converging and diverging series, or rather one of the \squote{smallest} diverging series in some felt sense.
+
+The proof uses the \hyperref[pro:ComparisonTestSeriesR]{comparison test}, by constructing a smaller series. This smaller series is defined such that each added term of the form $1/n$ is replaced by the largest power of two which is smaller than it, e.g. we replace $1/3$ with $1/4 = 2^{-2}$ and $1/5$ with $1/8 = 2^{-3}$, and so on.
+
+\begin{align*}
+&\frac{1}{1} + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \frac{1}{5} + \frac{1}{6} + \frac{1}{7} + \frac{1}{8} + \frac{1}{9} + ... \\
+> & \frac{1}{1} + \frac{1}{2} + \frac{1}{4} + \frac{1}{4} + \frac{1}{8} + \frac{1}{8} + \frac{1}{8} + \frac{1}{8} + \frac{1}{16} + ...
+\end{align*}
+In this way it is obvious to see that after the first two terms, every power of two terms later we add a half to our sum. If we name this reduced series $\bar H_n$, then $\bar H_4 = 2$, $\bar H_8$ is two and a half, $\bar H_{16} = 3$, etc.
+
+What is interesting about this is that it means that, by reference to the \hyperref[pro:DivergenceToInfinitySeqEpsNR]{characterizations of divergence to infinity}, we can for all $M \in \reals$ find some $N \in \nats$ such that $n \ge N$ gives us $\bar H_n \ge M$. Obviously, given the way this sequence works, it will take exponentially longer to get to each greater $M$, but we can, and even without more sophisticated tools we can approximate that $N$. If we want $M=5$, we require $n \ge 256 = 2^8$. If we want $M=100$, we're looking at something close to $N \approx 2^{198}$ if I've counted the starting powers of two right.
+
+So if $(\bar H_n)_{\nats}$ \hyperref[pro:DivergenceToInfinitySeqEpsNR]{diverges to infinity} then by \ref{pro:DivergenceToInfIsNotConvInR} it does not converge, and by the \hyperref[pro:ComparisonTestSeriesR]{comparison test}, its strictly larger series, the harmonic series which we wished to study, must also not converge.
+
+In fact, we will see later that the continuous sum, or rather the integral over $1/x$ not only does not go to zero but in fact produces a natural logarithm, which, while its rate of increase decreases over time, also produces any arbitrarily large positive number.
+\end{label example}
+
+The next thing we need to discuss that ends up mattering a surprising amount later on is the difference between series that converge because the underlying sequence has some alternating pattern where terms frequently cancel out, and those that have no such alternating pattern and converge anyway. We call the latter series \textbf{absolutely convergent}, and this can end up mattering a lot later on with respect to polynomial series or other functions which may form the basis for a space of functions. Some of these concerns will appear for us in this chapter when we study Fourier series and perhaps if we cover radius of convergence.
+
+\begin{label definition}[Absolute and Conditional Convergence]{AbsoluteConvergenceR}
+Let $(a_n)_{n\in \nats}$ be a sequence, with series $(\Sigma a_n)_{n\in \nats}$. If the series defined \begin{gather*}
+\Sigma |a_n| := \sum_{i=1}^n |a_i|
+\end{gather*}
+converges, then we say that the series $(\Sigma a_n)_{n\in \nats}$ is \textbf{absolutely convergent}. If this is not the case but $(\Sigma a_n)_{n\in \nats}$ still converges then we say that it is conditionally convergent.
+\end{label definition}
+
+\begin{label theorem}[Absolute Convergence Test]{AbsoluteConvergenceTestR}
+If a series $(\Sigma a_n)_{n\in \nats}$ converges absolutely, then it converges.
+\end{label theorem}
+
+\begin{my proof}{m}
+We demonstrate this by repeated application of the \hyperref[thm:RTriangleInequality]{triangle inequality} on the \hyperref[thm:CauchyCriterionForSeriesR]{Cauchy criterion for sequences}. In particular, we use the form of the triangle inequality in which $b=0$ and $c=-c'$ so $|a+c'| \le |a| + |c'|$.
+
+So, since we have by hypothesis that the series converges absolutely, we have the Cauchy criterion on $(\Sigma |a_n|)_{n\in \nats}$, and assume that for all $\varepsilon > 0$ there exists $N \in \nats$ such that, for all $m,n \in \nats$ satisfying $m \ge n \ge N$, we have $\big||a_n| + \dots + |a_m|\big| \le \varepsilon$. The triangle inequality allows us to say that \begin{align*}
+\varepsilon \ge & \quad \big||a_n| + \dots + |a_m| \big| \\
+= & \quad |a_n| + |a_{n+1}| + \dots + |a_m| \\
+\ge & \quad |a_n + a_{n+1}| + |a_{n+2}| + \dots + |a_m| \\
+& \quad \vdots \\
+\ge & \quad |a_n + \dots + a_{m-1}| + |a_m| \\
+\ge & \quad |a_n + \dots + a_m|
+\end{align*}
+and so absolute convergence implies the Cauchy criterion on the underlying series, thus implying convergence for that series.
+\end{my proof}
+
+We will see shortly that usually when a series cannot be made to converge absolutely, it can be made to converge conditionally, usually so long as the sign of each term alternates.
+
+\begin{label theorem}[Alternating Series Test]{AlternatingSeriesTestR}
+Let $(a_n)_{n\in \nats}$ be a sequence satisfying $a_n > 0$ which is monotonic decreasing such that $a_n \to 0$ as $n \to \infty$. Then the series defined \begin{gather*}
+\Sigma (-1)^na_n := \sum_{i=1}^n (-1)^i a_i
+\end{gather*}
+converges.
+\end{label theorem}
+
+\begin{my proof}{m}
+We'll show convergence by showing the Cauchy criterion for the alternating series, and for this we'll lean on our knowledge that $a_n \to 0$ as $n \to \infty$. Observe the following manipulations on any sum for all $m \ge n$: \begin{align*}
+|a_n - a_{n+1} + a_{n+2} - a_{n+3} + a_{n+4} - a_{n+5} + \dots + a_{m-2} - a_{m-1} + a_m |
+\end{align*}
+as we would expect to find in the Cauchy criterion (we have assumed a certain oddness/evenness for $m$ and $n$ but this proof can be redone with different oddness/evenness). Observe we can group these terms in pairs; since $(a_n)_{n\in \nats}$ is decreasing, each pair of the form $a_n - a_{n+1}$ will be positive; any remaining terms are also assumed positive since $a_n > 0$ for all $n\in \nats$. So this is equivalent to \begin{align*}
+(a_n - a_{n+1}) + (a_{n+2} - a_{n+3}) + (a_{n+4} - a_{n+5}) + \dots + (a_{m-2} - a_{m-1}) + a_m.
+\end{align*}
+Next, observe that since the sequence $(a_n)_{n\in \nats}$ satisfies $a_n \ge a_{n+1}$ for all $n\in \nats$, we can form a sum which is larger than the above sum by decreasing the index on terms. We will use this to change $a_{n+2}$ into $a_{n+1}$, $a_{n+4}$ into $a_{n+3}$, etc. \begin{align*}
+\le (a_n - a_{n+1}) + (a_{n+1} - a_{n+3}) + (a_{n+3} - a_{n+5}) + \dots + (a_{m-3} - a_{m-1}) + a_m.
+\end{align*}
+which means we can now change how we're pairing terms to obtain\begin{align*}
+= & a_n + (- a_{n+1} + a_{n+1}) + (- a_{n+3} + a_{n+3}) + \dots + (-a_{m-3} + a_{m-3}) - a_{m-1} + a_m \\
+= & a_n - a_{m-1} + a_m.
+\end{align*}
+Finally, we observe that $a_m - a_{m-1}$ is negative or zero since $a_m \le a_{m-1}$, and say \begin{gather*}
+a_n - a_{m-1} + a_m \le a_n
+\end{gather*}
+which means the sum in the Cauchy criterion is in fact \begin{gather*}
+\left| \sum_{i=n}^m (-1)^i a_i \right| \le a_n.
+\end{gather*}
+This is significant since, by $a_n \to 0$ as $n\to\infty$, for all $\varepsilon > 0$ there exists $N$ such that $m \ge n \ge N$ implies \begin{gather*}
+\left| \sum_{i=n}^m (-1)^i a_i \right| \le a_n = |a_n - 0| \le \varepsilon.
+\end{gather*}
+This satisfies the Cauchy criterion for the alternating series, giving us convergence by \ref{thm:CauchyCriterionForSeriesR}.
+\end{my proof}
+
+We'll cover one last test, the ratio test. This one is downstream of the famous formula for geometric series. If you have not seen this trick, let $r \in (0,1)$, $a\in \reals$ and define the series $S_n = a + ar + \dots + ar^n$ (i.e. $r$ for ratio, $a$ for starting constant). Then a simpler expression for the series is deduced by noticing \begin{gather*}
+r S_n = ar + \dots ar^{n+1} = S_{n+1} - a.
+\end{gather*}
+We can rearrange this, saying \begin{align*}
+a =&  S_{n+1} - rS_n \\
+=& (S_n + ar^{n+1}) - r S_n \\
+=& ar^{n+1} + (1-r) S_n \\
+a(1 - r^{n+1}) =& (1-r) S_n \\
+S_n = & \frac{a(1-r^{n+1})}{1-r}
+\end{align*}
+Variations of this exist for if you instead count $S_1 = a$ and $S_n = a + \dots ar^{n-1}$ or otherwise, but broadly the calculation looks something like this. In fact nothing about our reasoning here required that $r \in (0,1)$ except steps that required $1-r$ not be zero (i.e. so $r \neq 1$), however when indeed $r\in (0,1)$, the $r^{n+1}$ term tends towards zero as $n \to \infty$, giving the equation a limit.
+
+\begin{label theorem}[Ratio Test]{RatioTestSeriesR}
+Let $(a_n)_{n\in \nats}$ be a sequence with $a_n \neq 0$ for all $n\in \nats$, also satisfying \begin{gather*}
+\lim_{n\to\infty} \left| \frac{a_{n+1}}{a_n}\right| = r.
+\end{gather*}
+Then the following hold: \begin{enumerate}
+\item If $r < 1$, the series $(\Sigma a_n)_{n\in \nats}$ is \hyperref[def:AbsoluteConvergenceR]{absolutely convergent}.
+\item If $r > 1$, the series $(\Sigma a_n)_{n\in \nats}$ diverges.
+\end{enumerate}
+\end{label theorem}
+
+\begin{my proof}{m}
+First, let us develop a way to interpret the hypothesis $\lim_{n\to\infty} |a_{n+1} / a_n| = r$. The first implication of this that will be important is that it implies $r \ge 0$ since it is the limit of a sequence of non-negative numbers, via the absolute value operation.
+
+In the $r < 1$ case, choose some $s \in (r,1)$; since this means $s > r$, we may select $\varepsilon = s - r > 0$ and use this on the \hyperref[thm:SeqLimCharacterizationsR]{relaxed limit characterization}
+to say there exists $N$ such that when $n \ge N$, \begin{gather*}
+\left| \left| \frac{a_{n+1}}{a_n}\right| - r \right| \le s - r
+\end{gather*}
+applying \ref{lem:RAbsoluteValueProperties} e to obtain
+\begin{gather*}
+- (s - r) \le \left| \frac{a_{n+1}}{a_n}\right| - r \le s - r \\
+\left| \frac{a_{n+1}}{a_n}\right| \le s
+\end{gather*}
+that is, the ratio of sequence elements has its own region of convergence around the ratio $r$, and after some $N$, the ratio of sequence elements becomes bounded within $s-r$ of $r$.
+
+Using \ref{lem:RAbsoluteValueProperties} b, we say \begin{gather*}
+\left| \frac{a_{n+1}}{a_n}\right| = \frac{|a_{n+1}|}{|a_n|} \le s \\
+|a_{n+1}| \le |a_n| s.
+\end{gather*}
+By assumption $s$ is positive, and both $|a_{n+1}|$ and $|a_n|$ are necessarily positive due to their absolute value operations. This means by transitive application of \hyperref[def:RealNumberAxioms]{RNOA4}, i.e. if $a \le b$ and $c \le d$ then $ac \le bc$, $ad \le bd$ and $ac \le ad$ therefore $ac \le bd$, we can deduce \begin{gather*}
+|a_{N+1}| \frac{|a_{N+2}|}{|a_{N+1}|} = |a_{N+2}| \le |a_N| s^2
+\end{gather*}
+and repeat this inductively up to any $n > N$, obtaining \begin{gather*}
+|a_n| \le |a_N| s^{n - N}.
+\end{gather*}
+If we define a constant $C = |a_N| s^{-N}$ using only $N$ (which $N$ does not matter, but we obtain its existence specifically from $\varepsilon = s - r$) then we get $|a_n| \le C s^n$ and may define a new series $(\Sigma C s^n)_{n\in \nats}$ which always dominates $(a_n)_{n\in \nats}$ for the purposes of the \hyperref[pro:ComparisonTestSeriesR]{comparison test}.
+
+All that is left for us to do is show that $C s^n$ converges to zero, and for that, we may lean on the geometric series formula we derived earlier (or that is otherwise widely known). So by applying the \hyperref[thm:AlgebraicLimitTheoremSequences]{algebraic limit theorem}, \begin{align*}
+\lim_{n\to\infty} S_n &= \lim_{n\to\infty} \frac{C(1 - s^{n+1})}{1-s} \\
+&= \frac{C}{1-s} \lim_{n\to\infty} (1-s^{n+1}) \\
+&= \frac{C}{1-s} \left( 1-\lim_{n\to\infty} s^{n+1} \right)
+\end{align*}
+and since $0 \le r < s < 1$, we do have $0 \le s < 1$, meaning $\lim_{n\to\infty} s^{n+1} = 0$ (a similar limit was explored in \ref{exa:ConvergenceofTwotothenInR}).
+
+This shows that the series following from $(C s^n)_{n\in\nats}$ converges and so, by the \hyperref[pro:ComparisonTestSeriesR]{comparison test}, so does $(\Sigma |a_n|)_{n\in \nats}$.
+
+In the case of $r > 1$ we'll begin similarly as above, choosing $s \in (1,r)$ and setting $\varepsilon = r - s > 0$ for the \hyperref[thm:SeqLimCharacterizationsR]{proper limit characterization} and using \ref{lem:RAbsoluteValueProperties} b and e to get the form we want. \begin{gather*}
+\left|  \left| \frac{a_{n+1}}{a_n}\right|  - r \right| < r - s \\
+- (r - s) <  \left| \frac{a_{n+1}}{a_n}\right| -r < r - s \\
+r - (r - s) < \left| \frac{a_{n+1}}{a_n}\right| \\
+s < \left| \frac{a_{n+1}}{a_n}\right| \\
+s|a_n| < |a_{n+1}|
+\end{gather*}
+We can apply this relation transitively to itself to inductively obtain $s^{m-n} |a_n| < |a_m|$ for all $m > n \in \nats$. We have deduced that the sequence $(|a_n|)_{n\in \nats}$ is \hyperref[def:MonotonicFunction]{strictly monotonic increasing}, but with ratio $s > 1$.
+
+The \hyperref[pro:NthTermTestR]{$n$'th term test} will falsify convergence of $(\Sigma a_n)_{n\in \nats}$ for us if we can show $(a_n)_{n\in \nats}$ does not converge to zero, so proceed by contradiction, assuming it did converge to zero. In this case, it would naturally also be true that $(|a_n|)_{n\in \nats}$ converges to zero, and its convergence to zero would mean it should satisfy the \hyperref[def:CauchyCriterionRSeq]{Cauchy criterion for sequences}.
+
+But observe we can falsify this. It should be that for all $\varepsilon > 0$, there exists $N_C\in \nats$ (i.e. $N_C$ for Cauchy) such that $m,n \ge N_C$ implies $\big||a_m| - |a_n|\big| \le \varepsilon$. Using \ref{lem:RAbsoluteValueProperties} e again we obtain \begin{gather*}
+- \varepsilon \le |a_m| - |a_n| \le \varepsilon \\
+|a_m| - |a_n| \le \varepsilon
+\end{gather*}
+and when $m > n > N_s$ (i.e. this is the $N_s \in \nats$ induced by the proper limit when we set $\varepsilon = r - s$ above) we have $|a_m| > s^{m-n} |a_n|$ so \begin{gather*}
+s^{m-n}|a_n| - |a_n| < |a_m| - |a_n| \le \varepsilon \\
+(s^{m-n} - 1)|a_n| \le \varepsilon.
+\end{gather*}
+Now, of course, since $s > 1$, we can make $s^{m-n}$ as big as we want by choosing $m$ sufficiently larger than $n$. Specifically, for some $M>0$ we desire $(s^{m-n}-1) |a_n| \ge M$, we need \begin{gather*}
+m-n =  \log_s \left( \frac{M}{|a_n|} + 1 \right)
+\end{gather*}
+and we need only choose $M = 2\varepsilon$ to get our required contradiction in the \hyperref[def:CauchyCriterionRSeq]{Cauchy criterion}. This falsifies convergence of $(a_n)_{n\in \nats}$ (in particular, convergence to zero), and thus falsifies convergence of the series $(\Sigma a_n)_{n\in \nats}$ by the \hyperref[pro:NthTermTestR]{$n$'th term test}.
+\end{my proof}
 
 
 \end{document}
